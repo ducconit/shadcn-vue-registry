@@ -1,3 +1,14 @@
+import Layout01AppBrandRaw from '../../../../../registry/default/blocks/layout-01/AppBrand.vue?raw'
+import Layout01AppLayoutRaw from '../../../../../registry/default/blocks/layout-01/AppLayout.vue?raw'
+import Layout01AppSidebarRaw from '../../../../../registry/default/blocks/layout-01/AppSidebar.vue?raw'
+import Layout01FullscreenRaw from '../../../../../registry/default/blocks/layout-01/FullscreenToggle.vue?raw'
+import Layout01GlobalSearchRaw from '../../../../../registry/default/blocks/layout-01/GlobalSearch.vue?raw'
+import Layout01IndexRaw from '../../../../../registry/default/blocks/layout-01/index.ts?raw'
+import Layout01NavMainRaw from '../../../../../registry/default/blocks/layout-01/NavMain.vue?raw'
+import Layout01NavProjectsRaw from '../../../../../registry/default/blocks/layout-01/NavProjects.vue?raw'
+import Layout01NavUserRaw from '../../../../../registry/default/blocks/layout-01/NavUser.vue?raw'
+import Layout01NotificationsRaw from '../../../../../registry/default/blocks/layout-01/NotificationsPopover.vue?raw'
+import Layout01TypesRaw from '../../../../../registry/default/blocks/layout-01/types.ts?raw'
 import Login01IndexRaw from '../../../../../registry/default/blocks/login-01/index.ts?raw'
 import Login01FormRaw from '../../../../../registry/default/blocks/login-01/LoginForm.vue?raw'
 import PasswordFormIndexRaw from '../../../../../registry/default/blocks/password-form/index.ts?raw'
@@ -30,6 +41,27 @@ export interface BlockRegistryEntry {
 }
 
 export const BLOCKS_LIST: BlockRegistryEntry[] = [
+  {
+    name: 'layout-01',
+    title: 'Layout 01',
+    description: 'Collapsible sidebar app shell with global search, fullscreen toggle, notifications and header user menu',
+    demo: 'layout-01',
+    categories: ['layout', 'sidebar', 'dashboard'],
+    minHeight: 680,
+    files: [
+      { folder: 'components/blocks/layout-01', name: 'AppLayout.vue', path: 'components/blocks/layout-01/AppLayout.vue', content: Layout01AppLayoutRaw },
+      { folder: 'components/blocks/layout-01', name: 'AppSidebar.vue', path: 'components/blocks/layout-01/AppSidebar.vue', content: Layout01AppSidebarRaw },
+      { folder: 'components/blocks/layout-01', name: 'AppBrand.vue', path: 'components/blocks/layout-01/AppBrand.vue', content: Layout01AppBrandRaw },
+      { folder: 'components/blocks/layout-01', name: 'NavMain.vue', path: 'components/blocks/layout-01/NavMain.vue', content: Layout01NavMainRaw },
+      { folder: 'components/blocks/layout-01', name: 'NavProjects.vue', path: 'components/blocks/layout-01/NavProjects.vue', content: Layout01NavProjectsRaw },
+      { folder: 'components/blocks/layout-01', name: 'GlobalSearch.vue', path: 'components/blocks/layout-01/GlobalSearch.vue', content: Layout01GlobalSearchRaw },
+      { folder: 'components/blocks/layout-01', name: 'FullscreenToggle.vue', path: 'components/blocks/layout-01/FullscreenToggle.vue', content: Layout01FullscreenRaw },
+      { folder: 'components/blocks/layout-01', name: 'NotificationsPopover.vue', path: 'components/blocks/layout-01/NotificationsPopover.vue', content: Layout01NotificationsRaw },
+      { folder: 'components/blocks/layout-01', name: 'NavUser.vue', path: 'components/blocks/layout-01/NavUser.vue', content: Layout01NavUserRaw },
+      { folder: 'components/blocks/layout-01', name: 'types.ts', path: 'components/blocks/layout-01/types.ts', content: Layout01TypesRaw },
+      { folder: 'components/blocks/layout-01', name: 'index.ts', path: 'components/blocks/layout-01/index.ts', content: Layout01IndexRaw },
+    ],
+  },
   {
     name: 'login-01',
     title: 'Login 01',

@@ -9,10 +9,12 @@ import { usePasswordContext } from './context'
 const props = withDefaults(defineProps<{
   showLabel?: string
   hideLabel?: string
+  tabindex?: number
   class?: HTMLAttributes['class']
 }>(), {
   showLabel: 'Show password',
   hideLabel: 'Hide password',
+  tabindex: -1,
 })
 
 const ctx = usePasswordContext('PasswordToggle')
@@ -23,6 +25,7 @@ const ctx = usePasswordContext('PasswordToggle')
     data-slot="password-toggle"
     type="button"
     size="icon-xs"
+    :tabindex="props.tabindex"
     :disabled="ctx.disabled.value"
     :aria-label="ctx.visible.value ? props.hideLabel : props.showLabel"
     :aria-pressed="ctx.visible.value"

@@ -9,6 +9,7 @@ const registry = JSON.parse(readFileSync(resolve(ROOT, 'registry.json'), 'utf8')
 const items = registry.items ?? []
 
 const DOC_ROUTE_MAP = {
+  'layout-01': '/components/layout-01.html',
   'login-01': '/components/login-01.html',
   'password': '/components/password.html',
   'password-form': '/components/password-form.html',
@@ -89,6 +90,10 @@ const fullSections = [
   '---',
   '',
   readDoc('docs/components/login-01.md'),
+  '',
+  '---',
+  '',
+  readDoc('docs/components/layout-01.md'),
   '',
   '---',
   '',

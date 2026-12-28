@@ -92,7 +92,9 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="containerRef"
-    class="flex min-h-[160px] w-full items-center justify-center bg-background p-4 text-foreground sm:p-6"
+    :class="currentDemo?.fullBleed
+      ? 'min-h-[680px] w-full bg-background text-foreground'
+      : 'flex min-h-[160px] w-full items-center justify-center bg-background p-4 text-foreground sm:p-6'"
   >
     <template v-if="ready">
       <component :is="currentDemo.component" v-if="currentDemo" />

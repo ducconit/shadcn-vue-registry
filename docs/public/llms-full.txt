@@ -477,6 +477,71 @@ Switch between **Desktop (`100%`)**, **Tablet (`768px`)**, and **Mobile (`375px`
 
 ---
 
+<ComponentHeader
+  title="Layout 01"
+  description="Collapsible sidebar dashboard shell inspired by sidebar-07 with logo-only brand header, global search (⌘K), fullscreen toggle, notifications popover, and right-aligned user menu."
+  registry-item="layout-01"
+  type="block"
+/>
+
+<BlockViewer block="layout-01" />
+
+## Installation
+
+<InstallTabs
+  item="layout-01"
+  :dependencies="['@hugeicons/vue', '@hugeicons/core-free-icons']"
+  :registry-dependencies="['sidebar', 'breadcrumb', 'collapsible', 'command', 'dropdown-menu', 'popover', 'avatar', 'button', 'separator', 'badge']"
+/>
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { AppLayout } from '@/components/blocks/layout-01'
+</script>
+
+<template>
+  <AppLayout>
+    <div class="rounded-xl border border-border bg-card p-6">
+      Your page content goes here.
+    </div>
+  </AppLayout>
+</template>
+```
+
+## Key Features
+
+- **Collapsible Sidebar (`collapsible="icon"`)**: Logo + brand name header (no team switcher), expandable Platform menu, and Projects group with contextual dropdown actions.
+- **Global Search (`⌘K` / `Ctrl+K`)**: Compact search pill on desktop and icon trigger on mobile opening an accessible `CommandDialog`.
+- **Fullscreen Toggle**: Native Fullscreen API toggle with `fullscreenchange` state tracking and safe fallback when restricted.
+- **Notifications Popover**: Interactive notification feed with unread indicator dot, count badge, click-to-toggle read state, and **Mark all read**.
+- **Header UserNav (far right)**: Compact avatar dropdown moved out of the sidebar footer to the top-right corner of the header.
+
+## API Reference
+
+### `AppLayout` Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `brand` | `LayoutBrand` | `Acme Inc / Workspace` | Logo link, brand name, and optional subtitle. |
+| `navMain` | `LayoutNavItem[]` | demo platform items | Collapsible primary sidebar navigation items. |
+| `projects` | `LayoutProjectItem[]` | demo project items | Project list with View / Share / Delete actions. |
+| `notifications` | `LayoutNotification[]` | demo notifications | Feed shown inside the notifications popover. |
+| `user` | `LayoutUser` | `shadcn` | Profile shown in the top-right `UserNav` menu. |
+| `breadcrumbs` | `LayoutBreadcrumbItem[]` | demo breadcrumbs | Initial breadcrumb trail (updates on navigation). |
+| `defaultOpen` | `boolean` | `true` | Initial expanded state of the sidebar. |
+
+### Events
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `navigate` | `{ title, url, parent? }` | Fired when clicking a sidebar link or choosing a search result. |
+| `project-action` | `{ action: 'view' \| 'share' \| 'delete', project }` | Fired from a project row's dropdown menu. |
+| `user-action` | `'upgrade' \| 'account' \| 'billing' \| 'logout'` | Fired from the top-right `UserNav` menu. |
+
+---
+
 ## registry.json
 
 ```json
@@ -628,6 +693,80 @@ Switch between **Desktop (`100%`)**, **Tablet (`768px`)**, and **Mobile (`375px`
         "forms"
       ],
       "docs": "Uses default shadcn-vue semantic colors and @/components/ui/password with HugeIcons defaults. Pass imageSrc to replace the default geometric showcase panel with your own cover image."
+    },
+    {
+      "name": "layout-01",
+      "type": "registry:block",
+      "title": "Layout 01",
+      "description": "App shell layout with collapsible icon sidebar (brand logo + name, no team switcher) and sticky header featuring breadcrumbs, global search (⌘K), fullscreen toggle, notifications popover, and right-aligned user menu.",
+      "dependencies": [
+        "@hugeicons/vue",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "sidebar",
+        "breadcrumb",
+        "collapsible",
+        "command",
+        "dropdown-menu",
+        "popover",
+        "avatar",
+        "button",
+        "separator",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/layout-01/types.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/layout-01/AppBrand.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/layout-01/NavMain.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/layout-01/NavProjects.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/layout-01/GlobalSearch.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/layout-01/FullscreenToggle.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/layout-01/NotificationsPopover.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/layout-01/NavUser.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/layout-01/AppSidebar.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/layout-01/AppLayout.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/layout-01/index.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "layout",
+        "sidebar",
+        "dashboard"
+      ],
+      "docs": "Icons default to HugeIcons (@hugeicons/vue + @hugeicons/core-free-icons). Pass brand, navMain, projects, notifications, user, and breadcrumbs props to customize, or use the default slot for your page content."
     }
   ]
 }
@@ -1106,10 +1245,12 @@ import { usePasswordContext } from './context'
 const props = withDefaults(defineProps<{
   showLabel?: string
   hideLabel?: string
+  tabindex?: number
   class?: HTMLAttributes['class']
 }>(), {
   showLabel: 'Show password',
   hideLabel: 'Hide password',
+  tabindex: -1,
 })
 
 const ctx = usePasswordContext('PasswordToggle')
@@ -1120,6 +1261,7 @@ const ctx = usePasswordContext('PasswordToggle')
     data-slot="password-toggle"
     type="button"
     size="icon-xs"
+    :tabindex="props.tabindex"
     :disabled="ctx.disabled.value"
     :aria-label="ctx.visible.value ? props.hideLabel : props.showLabel"
     :aria-pressed="ctx.visible.value"
@@ -1713,6 +1855,7 @@ const props = withDefaults(defineProps<{
   imageSrc?: string
   forgotPasswordHref?: string
   signupHref?: string
+  autofocus?: boolean
   class?: HTMLAttributes['class']
 }>(), {
   brandName: 'Acme Inc.',
@@ -1722,6 +1865,7 @@ const props = withDefaults(defineProps<{
   description: 'Manage daily workflows, access your workspace and stay synced from anywhere.',
   forgotPasswordHref: '#',
   signupHref: '#',
+  autofocus: true,
 })
 
 const emits = defineEmits<{
@@ -1893,6 +2037,7 @@ function handleSignup(event: MouseEvent) {
                 name="email"
                 autocomplete="email"
                 placeholder="Enter Email Address"
+                :autofocus="props.autofocus || undefined"
                 :aria-invalid="(submitted && !!emailError) || undefined"
                 @input="submitted && validate()"
               />
@@ -1921,6 +2066,7 @@ function handleSignup(event: MouseEvent) {
                 <span v-else />
                 <a
                   :href="props.forgotPasswordHref"
+                  tabindex="-1"
                   class="shrink-0 text-xs font-medium text-foreground underline-offset-4 hover:underline"
                   @click="handleForgot"
                 >
@@ -1997,4 +2143,1048 @@ function handleSignup(event: MouseEvent) {
 
 ```ts
 export { default as LoginForm } from './LoginForm.vue'
+```
+
+---
+
+## Item: layout-01 (registry:block)
+
+App shell layout with collapsible icon sidebar (brand logo + name, no team switcher) and sticky header featuring breadcrumbs, global search (⌘K), fullscreen toggle, notifications popover, and right-aligned user menu.
+
+- Hosted JSON: https://ducconit.github.io/shadcn-vue-registry/r/layout-01.json
+- Install (GitHub): `pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/layout-01`
+- Install (URL): `pnpm dlx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/layout-01.json`
+- Install (Namespace): `pnpm dlx shadcn-vue@latest add @ducconit/layout-01`
+
+Dependencies: `@hugeicons/vue`, `@hugeicons/core-free-icons`
+
+Registry dependencies: `sidebar`, `breadcrumb`, `collapsible`, `command`, `dropdown-menu`, `popover`, `avatar`, `button`, `separator`, `badge`
+
+### registry/default/blocks/layout-01/types.ts (`registry:component`)
+
+```ts
+export type LayoutIcon =
+  | ([string, { [key: string]: string | number }])[]
+  | readonly (readonly [string, { readonly [key: string]: string | number }])[]
+
+export interface LayoutBrand {
+  name: string
+  subtitle?: string
+  url?: string
+}
+
+export interface LayoutNavSubItem {
+  title: string
+  url: string
+}
+
+export interface LayoutNavItem {
+  title: string
+  url: string
+  icon?: LayoutIcon
+  isActive?: boolean
+  items?: LayoutNavSubItem[]
+}
+
+export interface LayoutProjectItem {
+  name: string
+  url: string
+  icon?: LayoutIcon
+}
+
+export interface LayoutBreadcrumbItem {
+  label: string
+  href?: string
+}
+
+export interface LayoutNotification {
+  id: string
+  title: string
+  description: string
+  time: string
+  read?: boolean
+}
+
+export interface LayoutUser {
+  name: string
+  email: string
+  avatar?: string
+  initials?: string
+}
+```
+
+### registry/default/blocks/layout-01/AppBrand.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type { LayoutBrand } from './types'
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from '@/components/ui/sidebar'
+
+const props = defineProps<{
+  brand: LayoutBrand
+}>()
+</script>
+
+<template>
+  <SidebarMenu>
+    <SidebarMenuItem>
+      <SidebarMenuButton size="lg" as-child>
+        <a :href="props.brand.url ?? '#'" @click="props.brand.url ? undefined : $event.preventDefault()">
+          <slot name="logo">
+            <div class="flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+              <svg viewBox="0 0 24 24" fill="none" class="size-4" aria-hidden="true">
+                <line x1="16.2" y1="6.8" x2="7.8" y2="17.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                <line x1="17.4" y1="12.4" x2="13.2" y2="17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity="0.55" />
+                <line x1="6.5" y1="8.6" x2="10" y2="8.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+              </svg>
+            </div>
+          </slot>
+          <div class="grid flex-1 text-left text-sm leading-tight">
+            <span class="truncate font-semibold">{{ props.brand.name }}</span>
+            <span v-if="props.brand.subtitle" class="truncate text-xs text-muted-foreground">
+              {{ props.brand.subtitle }}
+            </span>
+          </div>
+        </a>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  </SidebarMenu>
+</template>
+```
+
+### registry/default/blocks/layout-01/NavMain.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type { LayoutNavItem } from './types'
+import { ArrowRight01Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible'
+import {
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+} from '@/components/ui/sidebar'
+
+const props = withDefaults(defineProps<{
+  label?: string
+  items: LayoutNavItem[]
+}>(), {
+  label: 'Platform',
+})
+
+const emits = defineEmits<{
+  (e: 'navigate', payload: { title: string, url: string, parent?: string }): void
+}>()
+
+function handleClick(event: MouseEvent, title: string, url: string, parent?: string) {
+  if (url === '#')
+    event.preventDefault()
+  emits('navigate', { title, url, parent })
+}
+</script>
+
+<template>
+  <SidebarGroup>
+    <SidebarGroupLabel>{{ props.label }}</SidebarGroupLabel>
+    <SidebarMenu>
+      <Collapsible
+        v-for="item in props.items"
+        :key="item.title"
+        as-child
+        :default-open="item.isActive"
+        class="group/collapsible"
+      >
+        <SidebarMenuItem>
+          <CollapsibleTrigger as-child>
+            <SidebarMenuButton :tooltip="item.title">
+              <HugeiconsIcon v-if="item.icon" :icon="item.icon" :stroke-width="2" />
+              <span>{{ item.title }}</span>
+              <HugeiconsIcon
+                v-if="item.items?.length"
+                :icon="ArrowRight01Icon"
+                :stroke-width="2"
+                class="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
+              />
+            </SidebarMenuButton>
+          </CollapsibleTrigger>
+          <CollapsibleContent v-if="item.items?.length">
+            <SidebarMenuSub>
+              <SidebarMenuSubItem v-for="subItem in item.items" :key="subItem.title">
+                <SidebarMenuSubButton as-child>
+                  <a
+                    :href="subItem.url"
+                    @click="handleClick($event, subItem.title, subItem.url, item.title)"
+                  >
+                    <span>{{ subItem.title }}</span>
+                  </a>
+                </SidebarMenuSubButton>
+              </SidebarMenuSubItem>
+            </SidebarMenuSub>
+          </CollapsibleContent>
+        </SidebarMenuItem>
+      </Collapsible>
+    </SidebarMenu>
+  </SidebarGroup>
+</template>
+```
+
+### registry/default/blocks/layout-01/NavProjects.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type { LayoutProjectItem } from './types'
+import {
+  Delete02Icon,
+  Folder01Icon,
+  MoreHorizontalIcon,
+  Share01Icon,
+} from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import {
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuAction,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from '@/components/ui/sidebar'
+
+const props = withDefaults(defineProps<{
+  label?: string
+  projects: LayoutProjectItem[]
+}>(), {
+  label: 'Projects',
+})
+
+const emits = defineEmits<{
+  (e: 'navigate', payload: { title: string, url: string, parent?: string }): void
+  (e: 'project-action', payload: { action: 'view' | 'share' | 'delete', project: LayoutProjectItem }): void
+}>()
+
+const { isMobile } = useSidebar()
+
+function handleProjectClick(event: MouseEvent, item: LayoutProjectItem) {
+  if (item.url === '#')
+    event.preventDefault()
+  emits('navigate', { title: item.name, url: item.url, parent: props.label })
+}
+</script>
+
+<template>
+  <SidebarGroup class="group-data-[collapsible=icon]:hidden">
+    <SidebarGroupLabel>{{ props.label }}</SidebarGroupLabel>
+    <SidebarMenu>
+      <SidebarMenuItem v-for="item in props.projects" :key="item.name">
+        <SidebarMenuButton as-child>
+          <a :href="item.url" @click="handleProjectClick($event, item)">
+            <HugeiconsIcon v-if="item.icon" :icon="item.icon" :stroke-width="2" />
+            <span>{{ item.name }}</span>
+          </a>
+        </SidebarMenuButton>
+        <DropdownMenu>
+          <DropdownMenuTrigger as-child>
+            <SidebarMenuAction show-on-hover>
+              <HugeiconsIcon :icon="MoreHorizontalIcon" :stroke-width="2" />
+              <span class="sr-only">More</span>
+            </SidebarMenuAction>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            class="w-48 rounded-lg"
+            :side="isMobile ? 'bottom' : 'right'"
+            :align="isMobile ? 'end' : 'start'"
+          >
+            <DropdownMenuGroup>
+              <DropdownMenuItem @click="emits('project-action', { action: 'view', project: item })">
+                <HugeiconsIcon :icon="Folder01Icon" :stroke-width="2" class="text-muted-foreground" />
+                <span>View Project</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem @click="emits('project-action', { action: 'share', project: item })">
+                <HugeiconsIcon :icon="Share01Icon" :stroke-width="2" class="text-muted-foreground" />
+                <span>Share Project</span>
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem
+                variant="destructive"
+                @click="emits('project-action', { action: 'delete', project: item })"
+              >
+                <HugeiconsIcon :icon="Delete02Icon" :stroke-width="2" />
+                <span>Delete Project</span>
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarMenuItem>
+      <SidebarMenuItem>
+        <SidebarMenuButton class="text-sidebar-foreground/70">
+          <HugeiconsIcon :icon="MoreHorizontalIcon" :stroke-width="2" class="text-sidebar-foreground/70" />
+          <span>More</span>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  </SidebarGroup>
+</template>
+```
+
+### registry/default/blocks/layout-01/GlobalSearch.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type { LayoutNavItem, LayoutProjectItem } from './types'
+import { Search01Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { Button } from '@/components/ui/button'
+import {
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+} from '@/components/ui/command'
+
+const props = withDefaults(defineProps<{
+  navItems?: LayoutNavItem[]
+  projects?: LayoutProjectItem[]
+  placeholder?: string
+}>(), {
+  navItems: () => [],
+  projects: () => [],
+  placeholder: 'Search...',
+})
+
+const emits = defineEmits<{
+  (e: 'select', payload: { title: string, url: string, parent?: string }): void
+}>()
+
+const open = ref(false)
+
+function handleKeydown(event: KeyboardEvent) {
+  if ((event.key === 'k' || event.key === 'K') && (event.metaKey || event.ctrlKey)) {
+    event.preventDefault()
+    open.value = !open.value
+  }
+}
+
+function selectItem(title: string, url: string, parent?: string) {
+  open.value = false
+  emits('select', { title, url, parent })
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown)
+})
+
+onBeforeUnmount(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('keydown', handleKeydown)
+  }
+})
+</script>
+
+<template>
+  <div>
+    <!-- Desktop compact search pill -->
+    <Button
+      variant="outline"
+      size="sm"
+      class="hidden h-8 w-44 justify-between gap-2 text-muted-foreground sm:inline-flex md:w-56"
+      @click="open = true"
+    >
+      <span class="inline-flex items-center gap-2 truncate">
+        <HugeiconsIcon :icon="Search01Icon" :stroke-width="2" />
+        <span class="truncate">{{ props.placeholder }}</span>
+      </span>
+      <kbd class="pointer-events-none inline-flex h-5 shrink-0 items-center rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
+        ⌘K
+      </kbd>
+    </Button>
+
+    <!-- Mobile icon trigger -->
+    <Button
+      variant="ghost"
+      size="icon"
+      class="size-8 sm:hidden"
+      aria-label="Global search"
+      @click="open = true"
+    >
+      <HugeiconsIcon :icon="Search01Icon" :stroke-width="2" />
+    </Button>
+
+    <CommandDialog
+      v-model:open="open"
+      title="Global Search"
+      description="Search navigation pages, projects, and quick actions."
+    >
+      <CommandInput placeholder="Type a command or search..." />
+      <CommandList>
+        <CommandEmpty>No results found.</CommandEmpty>
+
+        <CommandGroup v-if="props.navItems.length" heading="Platform">
+          <template v-for="item in props.navItems" :key="item.title">
+            <template v-if="item.items?.length">
+              <CommandItem
+                v-for="sub in item.items"
+                :key="`${item.title}-${sub.title}`"
+                :value="`${item.title} ${sub.title}`"
+                @select="selectItem(sub.title, sub.url, item.title)"
+              >
+                <HugeiconsIcon v-if="item.icon" :icon="item.icon" :stroke-width="2" />
+                <span>{{ item.title }} — {{ sub.title }}</span>
+              </CommandItem>
+            </template>
+            <CommandItem
+              v-else
+              :value="item.title"
+              @select="selectItem(item.title, item.url)"
+            >
+              <HugeiconsIcon v-if="item.icon" :icon="item.icon" :stroke-width="2" />
+              <span>{{ item.title }}</span>
+            </CommandItem>
+          </template>
+        </CommandGroup>
+
+        <CommandSeparator v-if="props.navItems.length && props.projects.length" />
+
+        <CommandGroup v-if="props.projects.length" heading="Projects">
+          <CommandItem
+            v-for="project in props.projects"
+            :key="project.name"
+            :value="project.name"
+            @select="selectItem(project.name, project.url, 'Projects')"
+          >
+            <HugeiconsIcon v-if="project.icon" :icon="project.icon" :stroke-width="2" />
+            <span>{{ project.name }}</span>
+          </CommandItem>
+        </CommandGroup>
+      </CommandList>
+    </CommandDialog>
+  </div>
+</template>
+```
+
+### registry/default/blocks/layout-01/FullscreenToggle.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import { FullScreenIcon, MinimizeScreenIcon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { Button } from '@/components/ui/button'
+
+const isFullscreen = ref(false)
+
+function syncFullscreenState() {
+  if (typeof document === 'undefined')
+    return
+  isFullscreen.value = Boolean(document.fullscreenElement)
+}
+
+async function toggleFullscreen() {
+  if (typeof document === 'undefined')
+    return
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen()
+    }
+    else if (document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen()
+    }
+  }
+  catch {
+    // Fullscreen can be blocked by sandboxed iframes or browser policies
+  }
+}
+
+onMounted(() => {
+  syncFullscreenState()
+  document.addEventListener('fullscreenchange', syncFullscreenState)
+})
+
+onBeforeUnmount(() => {
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('fullscreenchange', syncFullscreenState)
+  }
+})
+</script>
+
+<template>
+  <Button
+    variant="ghost"
+    size="icon"
+    class="size-8"
+    :title="isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'"
+    :aria-label="isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'"
+    :aria-pressed="isFullscreen"
+    @click="toggleFullscreen"
+  >
+    <HugeiconsIcon
+      :icon="isFullscreen ? MinimizeScreenIcon : FullScreenIcon"
+      :stroke-width="2"
+    />
+  </Button>
+</template>
+```
+
+### registry/default/blocks/layout-01/NotificationsPopover.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type { LayoutNotification } from './types'
+import { Notification01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import { computed, ref, watch } from 'vue'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover'
+import { Separator } from '@/components/ui/separator'
+
+const props = withDefaults(defineProps<{
+  items?: LayoutNotification[]
+}>(), {
+  items: () => [],
+})
+
+const notifications = ref<LayoutNotification[]>(props.items.map(n => ({ ...n })))
+
+watch(
+  () => props.items,
+  (next) => {
+    notifications.value = next.map(n => ({ ...n }))
+  },
+  { deep: true },
+)
+
+const unreadCount = computed(() =>
+  notifications.value.filter(item => !item.read).length,
+)
+
+function toggleRead(id: string) {
+  const target = notifications.value.find(item => item.id === id)
+  if (target)
+    target.read = !target.read
+}
+
+function markAllRead() {
+  for (const item of notifications.value) {
+    item.read = true
+  }
+}
+</script>
+
+<template>
+  <Popover>
+    <PopoverTrigger as-child>
+      <Button
+        variant="ghost"
+        size="icon"
+        class="relative size-8"
+        aria-label="Notifications"
+      >
+        <HugeiconsIcon :icon="Notification01Icon" :stroke-width="2" />
+        <span
+          v-if="unreadCount > 0"
+          class="absolute top-1.5 right-1.5 size-2 rounded-full bg-destructive ring-2 ring-background"
+          aria-hidden="true"
+        />
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent align="end" class="w-80 p-0">
+      <div class="flex items-center justify-between px-4 py-3">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-semibold">Notifications</span>
+          <Badge v-if="unreadCount > 0" variant="secondary">{{ unreadCount }}</Badge>
+        </div>
+        <Button
+          v-if="unreadCount > 0"
+          variant="ghost"
+          size="sm"
+          class="h-7 px-2 text-xs text-muted-foreground"
+          @click="markAllRead"
+        >
+          <HugeiconsIcon :icon="Tick02Icon" data-icon="inline-start" :stroke-width="2" />
+          Mark all read
+        </Button>
+      </div>
+      <Separator />
+      <div v-if="notifications.length" class="flex max-h-80 flex-col overflow-y-auto">
+        <button
+          v-for="item in notifications"
+          :key="item.id"
+          type="button"
+          class="flex items-start gap-3 border-b border-border px-4 py-3 text-left transition-colors last:border-b-0 hover:bg-muted/50"
+          @click="toggleRead(item.id)"
+        >
+          <span
+            class="mt-1.5 size-2 shrink-0 rounded-full"
+            :class="item.read ? 'bg-transparent' : 'bg-primary'"
+            aria-hidden="true"
+          />
+          <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="truncate text-sm font-medium text-foreground">{{ item.title }}</span>
+            <span class="text-xs text-muted-foreground">{{ item.description }}</span>
+            <span class="text-[11px] text-muted-foreground/80">{{ item.time }}</span>
+          </div>
+        </button>
+      </div>
+      <div v-else class="px-4 py-8 text-center text-xs text-muted-foreground">
+        You're all caught up.
+      </div>
+    </PopoverContent>
+  </Popover>
+</template>
+```
+
+### registry/default/blocks/layout-01/NavUser.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type { LayoutUser } from './types'
+import {
+  CreditCardIcon,
+  Logout01Icon,
+  SparklesIcon,
+  UserIcon,
+} from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import { computed } from 'vue'
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from '@/components/ui/avatar'
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+
+const props = defineProps<{
+  user: LayoutUser
+}>()
+
+const emits = defineEmits<{
+  (e: 'action', action: 'upgrade' | 'account' | 'billing' | 'logout'): void
+}>()
+
+const fallbackInitials = computed(() => {
+  if (props.user.initials)
+    return props.user.initials
+  return props.user.name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(part => part[0]?.toUpperCase() ?? '')
+    .join('') || 'U'
+})
+</script>
+
+<template>
+  <DropdownMenu>
+    <DropdownMenuTrigger as-child>
+      <Button
+        variant="ghost"
+        class="h-10 gap-2.5 rounded-lg px-2 text-left"
+        aria-label="Open user menu"
+      >
+        <Avatar size="sm">
+          <AvatarImage v-if="props.user.avatar" :src="props.user.avatar" :alt="props.user.name" />
+          <AvatarFallback>{{ fallbackInitials }}</AvatarFallback>
+        </Avatar>
+        <div class="hidden max-w-36 flex-col text-left leading-tight sm:flex">
+          <span class="truncate text-sm font-medium text-foreground">
+            {{ props.user.name }}
+          </span>
+          <span class="truncate text-xs text-muted-foreground">
+            {{ props.user.email }}
+          </span>
+        </div>
+      </Button>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent align="end" class="w-56 rounded-lg">
+      <DropdownMenuLabel class="p-0 font-normal">
+        <div class="flex items-center gap-2.5 px-2 py-2 text-left text-sm">
+          <Avatar size="sm">
+            <AvatarImage v-if="props.user.avatar" :src="props.user.avatar" :alt="props.user.name" />
+            <AvatarFallback>{{ fallbackInitials }}</AvatarFallback>
+          </Avatar>
+          <div class="grid flex-1 text-left text-sm leading-tight">
+            <span class="truncate font-semibold text-foreground">{{ props.user.name }}</span>
+            <span class="truncate text-xs text-muted-foreground">{{ props.user.email }}</span>
+          </div>
+        </div>
+      </DropdownMenuLabel>
+      <DropdownMenuSeparator />
+      <DropdownMenuGroup>
+        <DropdownMenuItem @click="emits('action', 'upgrade')">
+          <HugeiconsIcon :icon="SparklesIcon" :stroke-width="2" />
+          <span>Upgrade to Pro</span>
+        </DropdownMenuItem>
+      </DropdownMenuGroup>
+      <DropdownMenuSeparator />
+      <DropdownMenuGroup>
+        <DropdownMenuItem @click="emits('action', 'account')">
+          <HugeiconsIcon :icon="UserIcon" :stroke-width="2" />
+          <span>Account</span>
+        </DropdownMenuItem>
+        <DropdownMenuItem @click="emits('action', 'billing')">
+          <HugeiconsIcon :icon="CreditCardIcon" :stroke-width="2" />
+          <span>Billing</span>
+        </DropdownMenuItem>
+      </DropdownMenuGroup>
+      <DropdownMenuSeparator />
+      <DropdownMenuGroup>
+        <DropdownMenuItem variant="destructive" @click="emits('action', 'logout')">
+          <HugeiconsIcon :icon="Logout01Icon" :stroke-width="2" />
+          <span>Log out</span>
+        </DropdownMenuItem>
+      </DropdownMenuGroup>
+    </DropdownMenuContent>
+  </DropdownMenu>
+</template>
+```
+
+### registry/default/blocks/layout-01/AppSidebar.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type { SidebarProps } from '@/components/ui/sidebar'
+import type { LayoutBrand, LayoutNavItem, LayoutProjectItem } from './types'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+  SidebarRail,
+} from '@/components/ui/sidebar'
+import AppBrand from './AppBrand.vue'
+import NavMain from './NavMain.vue'
+import NavProjects from './NavProjects.vue'
+
+const props = withDefaults(defineProps<SidebarProps & {
+  brand: LayoutBrand
+  navMain: LayoutNavItem[]
+  projects: LayoutProjectItem[]
+}>(), {
+  collapsible: 'icon',
+})
+
+const emits = defineEmits<{
+  (e: 'navigate', payload: { title: string, url: string, parent?: string }): void
+  (e: 'project-action', payload: { action: 'view' | 'share' | 'delete', project: LayoutProjectItem }): void
+}>()
+</script>
+
+<template>
+  <Sidebar :side="props.side" :variant="props.variant" :collapsible="props.collapsible" :class="props.class">
+    <SidebarHeader>
+      <AppBrand :brand="props.brand">
+        <template v-if="$slots.logo" #logo>
+          <slot name="logo" />
+        </template>
+      </AppBrand>
+    </SidebarHeader>
+    <SidebarContent>
+      <NavMain :items="props.navMain" @navigate="emits('navigate', $event)" />
+      <NavProjects
+        :projects="props.projects"
+        @navigate="emits('navigate', $event)"
+        @project-action="emits('project-action', $event)"
+      />
+    </SidebarContent>
+    <SidebarRail />
+  </Sidebar>
+</template>
+```
+
+### registry/default/blocks/layout-01/AppLayout.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type {
+  LayoutBrand,
+  LayoutBreadcrumbItem,
+  LayoutNavItem,
+  LayoutNotification,
+  LayoutProjectItem,
+  LayoutUser,
+} from './types'
+import {
+  BookOpen01Icon,
+  BotIcon,
+  CommandLineIcon,
+  FrameIcon,
+  MapsIcon,
+  PieChartIcon,
+  Settings02Icon,
+} from '@hugeicons/core-free-icons'
+import { ref } from 'vue'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
+import { Separator } from '@/components/ui/separator'
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from '@/components/ui/sidebar'
+import AppSidebar from './AppSidebar.vue'
+import FullscreenToggle from './FullscreenToggle.vue'
+import GlobalSearch from './GlobalSearch.vue'
+import NavUser from './NavUser.vue'
+import NotificationsPopover from './NotificationsPopover.vue'
+
+const defaultBrand: LayoutBrand = {
+  name: 'Acme Inc',
+  subtitle: 'Workspace',
+  url: '#',
+}
+
+const defaultNavMain: LayoutNavItem[] = [
+  {
+    title: 'Playground',
+    url: '#',
+    icon: CommandLineIcon,
+    isActive: true,
+    items: [
+      { title: 'History', url: '#' },
+      { title: 'Starred', url: '#' },
+      { title: 'Settings', url: '#' },
+    ],
+  },
+  {
+    title: 'Models',
+    url: '#',
+    icon: BotIcon,
+    items: [
+      { title: 'Genesis', url: '#' },
+      { title: 'Explorer', url: '#' },
+      { title: 'Quantum', url: '#' },
+    ],
+  },
+  {
+    title: 'Documentation',
+    url: '#',
+    icon: BookOpen01Icon,
+    items: [
+      { title: 'Introduction', url: '#' },
+      { title: 'Get Started', url: '#' },
+      { title: 'Tutorials', url: '#' },
+    ],
+  },
+  {
+    title: 'Settings',
+    url: '#',
+    icon: Settings02Icon,
+    items: [
+      { title: 'General', url: '#' },
+      { title: 'Billing', url: '#' },
+      { title: 'Security', url: '#' },
+    ],
+  },
+]
+
+const defaultProjects: LayoutProjectItem[] = [
+  { name: 'Design Engineering', url: '#', icon: FrameIcon },
+  { name: 'Sales & Marketing', url: '#', icon: PieChartIcon },
+  { name: 'Travel', url: '#', icon: MapsIcon },
+]
+
+const defaultNotifications: LayoutNotification[] = [
+  {
+    id: '1',
+    title: 'Deployment succeeded',
+    description: 'Production build v2.4.1 is now live.',
+    time: '2 minutes ago',
+    read: false,
+  },
+  {
+    id: '2',
+    title: 'New comment on Design Engineering',
+    description: 'Minh left feedback on the dashboard layout.',
+    time: '1 hour ago',
+    read: false,
+  },
+  {
+    id: '3',
+    title: 'Weekly usage report ready',
+    description: 'Your workspace summary is available to download.',
+    time: 'Yesterday',
+    read: true,
+  },
+]
+
+const defaultUser: LayoutUser = {
+  name: 'shadcn',
+  email: 'm@example.com',
+  initials: 'SC',
+}
+
+const props = withDefaults(defineProps<{
+  brand?: LayoutBrand
+  navMain?: LayoutNavItem[]
+  projects?: LayoutProjectItem[]
+  notifications?: LayoutNotification[]
+  user?: LayoutUser
+  breadcrumbs?: LayoutBreadcrumbItem[]
+  defaultOpen?: boolean
+}>(), {
+  brand: undefined,
+  navMain: undefined,
+  projects: undefined,
+  notifications: undefined,
+  user: undefined,
+  breadcrumbs: undefined,
+  defaultOpen: true,
+})
+
+const emits = defineEmits<{
+  (e: 'navigate', payload: { title: string, url: string, parent?: string }): void
+  (e: 'project-action', payload: { action: 'view' | 'share' | 'delete', project: LayoutProjectItem }): void
+  (e: 'user-action', action: 'upgrade' | 'account' | 'billing' | 'logout'): void
+}>()
+
+const activeBreadcrumbs = ref<LayoutBreadcrumbItem[]>(
+  props.breadcrumbs ?? [
+    { label: 'Building Your Application', href: '#' },
+    { label: 'Data Fetching' },
+  ],
+)
+
+function handleNavigate(payload: { title: string, url: string, parent?: string }) {
+  activeBreadcrumbs.value = payload.parent
+    ? [{ label: payload.parent, href: '#' }, { label: payload.title }]
+    : [{ label: payload.title }]
+  emits('navigate', payload)
+}
+</script>
+
+<template>
+  <SidebarProvider :default-open="props.defaultOpen">
+    <AppSidebar
+      :brand="props.brand ?? defaultBrand"
+      :nav-main="props.navMain ?? defaultNavMain"
+      :projects="props.projects ?? defaultProjects"
+      @navigate="handleNavigate"
+      @project-action="emits('project-action', $event)"
+    >
+      <template v-if="$slots.logo" #logo>
+        <slot name="logo" />
+      </template>
+    </AppSidebar>
+
+    <SidebarInset>
+      <header class="sticky top-0 z-10 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-background/95 px-4 backdrop-blur transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+        <!-- Left: Sidebar trigger + Breadcrumbs -->
+        <div class="flex min-w-0 items-center gap-2">
+          <SidebarTrigger class="-ml-1 shrink-0" />
+          <Separator orientation="vertical" class="mr-1 data-[orientation=vertical]:h-4" />
+          <Breadcrumb class="min-w-0">
+            <BreadcrumbList class="flex-nowrap">
+              <template v-for="(crumb, index) in activeBreadcrumbs" :key="`${crumb.label}-${index}`">
+                <BreadcrumbItem :class="index < activeBreadcrumbs.length - 1 ? 'hidden md:block' : 'min-w-0'">
+                  <BreadcrumbLink v-if="index < activeBreadcrumbs.length - 1" :href="crumb.href ?? '#'">
+                    {{ crumb.label }}
+                  </BreadcrumbLink>
+                  <BreadcrumbPage v-else class="truncate">
+                    {{ crumb.label }}
+                  </BreadcrumbPage>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator
+                  v-if="index < activeBreadcrumbs.length - 1"
+                  class="hidden md:block"
+                />
+              </template>
+            </BreadcrumbList>
+          </Breadcrumb>
+        </div>
+
+        <!-- Right: Global Search + Fullscreen + Notifications + UserNav (far right) -->
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <GlobalSearch
+            :nav-items="props.navMain ?? defaultNavMain"
+            :projects="props.projects ?? defaultProjects"
+            @select="handleNavigate"
+          />
+          <FullscreenToggle />
+          <NotificationsPopover :items="props.notifications ?? defaultNotifications" />
+          <Separator orientation="vertical" class="hidden data-[orientation=vertical]:h-4 sm:block" />
+          <NavUser :user="props.user ?? defaultUser" @action="emits('user-action', $event)" />
+        </div>
+      </header>
+
+      <main class="flex flex-1 flex-col gap-4 p-4">
+        <slot>
+          <div class="grid auto-rows-min gap-4 md:grid-cols-3">
+            <div class="aspect-video rounded-xl bg-muted/50" />
+            <div class="aspect-video rounded-xl bg-muted/50" />
+            <div class="aspect-video rounded-xl bg-muted/50" />
+          </div>
+          <div class="min-h-[380px] flex-1 rounded-xl bg-muted/50 md:min-h-[420px]" />
+        </slot>
+      </main>
+    </SidebarInset>
+  </SidebarProvider>
+</template>
+```
+
+### registry/default/blocks/layout-01/index.ts (`registry:component`)
+
+```ts
+export { default as AppBrand } from './AppBrand.vue'
+export { default as AppLayout } from './AppLayout.vue'
+export { default as AppSidebar } from './AppSidebar.vue'
+export { default as FullscreenToggle } from './FullscreenToggle.vue'
+export { default as GlobalSearch } from './GlobalSearch.vue'
+export { default as NavMain } from './NavMain.vue'
+export { default as NavProjects } from './NavProjects.vue'
+export { default as NavUser } from './NavUser.vue'
+export { default as NotificationsPopover } from './NotificationsPopover.vue'
+export type {
+  LayoutBrand,
+  LayoutBreadcrumbItem,
+  LayoutNavItem,
+  LayoutNavSubItem,
+  LayoutNotification,
+  LayoutProjectItem,
+  LayoutUser,
+} from './types'
 ```

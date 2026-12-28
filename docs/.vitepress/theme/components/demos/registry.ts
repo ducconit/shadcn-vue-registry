@@ -1,4 +1,6 @@
 import type { Component } from 'vue'
+import Layout01BlockDemo from './Layout01BlockDemo.vue'
+import Layout01BlockRaw from './Layout01BlockDemo.vue?raw'
 import Login01BlockDemo from './Login01BlockDemo.vue'
 import Login01BlockRaw from './Login01BlockDemo.vue?raw'
 import PasswordBasicDemo from './PasswordBasicDemo.vue'
@@ -15,6 +17,7 @@ export interface DemoEntry {
   component: Component
   rawCode: string
   minHeight: number
+  fullBleed?: boolean
 }
 
 export const DEMO_REGISTRY: Record<string, DemoEntry> = {
@@ -47,5 +50,12 @@ export const DEMO_REGISTRY: Record<string, DemoEntry> = {
     component: Login01BlockDemo,
     rawCode: Login01BlockRaw,
     minHeight: 620,
+  },
+  'layout-01': {
+    title: 'Layout 01 — Sidebar & Header App Shell',
+    component: Layout01BlockDemo,
+    rawCode: Layout01BlockRaw,
+    minHeight: 680,
+    fullBleed: true,
   },
 }

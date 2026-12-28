@@ -24,6 +24,7 @@ const props = withDefaults(defineProps<{
   imageSrc?: string
   forgotPasswordHref?: string
   signupHref?: string
+  autofocus?: boolean
   class?: HTMLAttributes['class']
 }>(), {
   brandName: 'Acme Inc.',
@@ -33,6 +34,7 @@ const props = withDefaults(defineProps<{
   description: 'Manage daily workflows, access your workspace and stay synced from anywhere.',
   forgotPasswordHref: '#',
   signupHref: '#',
+  autofocus: true,
 })
 
 const emits = defineEmits<{
@@ -204,6 +206,7 @@ function handleSignup(event: MouseEvent) {
                 name="email"
                 autocomplete="email"
                 placeholder="Enter Email Address"
+                :autofocus="props.autofocus || undefined"
                 :aria-invalid="(submitted && !!emailError) || undefined"
                 @input="submitted && validate()"
               />
@@ -232,6 +235,7 @@ function handleSignup(event: MouseEvent) {
                 <span v-else />
                 <a
                   :href="props.forgotPasswordHref"
+                  tabindex="-1"
                   class="shrink-0 text-xs font-medium text-foreground underline-offset-4 hover:underline"
                   @click="handleForgot"
                 >

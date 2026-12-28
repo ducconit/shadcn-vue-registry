@@ -146,6 +146,47 @@
         "forms"
       ],
       "docs": "Uses default shadcn-vue semantic colors and @/components/ui/password with HugeIcons defaults. Pass imageSrc to replace the default geometric showcase panel with your own cover image."
+    },
+    {
+      "name": "layout-01",
+      "type": "registry:block",
+      "title": "Layout 01",
+      "description": "App shell layout with collapsible icon sidebar (brand logo + name, no team switcher) and sticky header featuring breadcrumbs, global search (⌘K), fullscreen toggle, notifications popover, and right-aligned user menu.",
+      "dependencies": [
+        "@hugeicons/vue",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "sidebar",
+        "breadcrumb",
+        "collapsible",
+        "command",
+        "dropdown-menu",
+        "popover",
+        "avatar",
+        "button",
+        "separator",
+        "badge"
+      ],
+      "files": [
+        { "path": "registry/default/blocks/layout-01/types.ts", "type": "registry:component" },
+        { "path": "registry/default/blocks/layout-01/AppBrand.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/layout-01/NavMain.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/layout-01/NavProjects.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/layout-01/GlobalSearch.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/layout-01/FullscreenToggle.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/layout-01/NotificationsPopover.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/layout-01/NavUser.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/layout-01/AppSidebar.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/layout-01/AppLayout.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/layout-01/index.ts", "type": "registry:component" }
+      ],
+      "categories": [
+        "layout",
+        "sidebar",
+        "dashboard"
+      ],
+      "docs": "Icons default to HugeIcons (@hugeicons/vue + @hugeicons/core-free-icons). Pass brand, navMain, projects, notifications, user, and breadcrumbs props to customize, or use the default slot for your page content."
     }
   ]
 }
