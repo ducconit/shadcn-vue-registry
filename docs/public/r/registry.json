@@ -1,0 +1,118 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry.json",
+  "name": "ducconit",
+  "homepage": "https://ducconit.github.io/shadcn-vue-registry",
+  "items": [
+    {
+      "name": "password",
+      "type": "registry:ui",
+      "title": "Password",
+      "description": "Composable password input with visibility toggle, strength meter, requirements checklist, copy action, and secure password generator. Defaults to HugeIcons.",
+      "dependencies": [
+        "@hugeicons/vue",
+        "@hugeicons/core-free-icons",
+        "@vueuse/core"
+      ],
+      "registryDependencies": [
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/password/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/Password.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/PasswordInput.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/PasswordToggle.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/PasswordCopy.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/PasswordGenerate.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/PasswordStrength.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/PasswordRequirements.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/index.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "--color-password-weak": "var(--password-weak)",
+          "--color-password-fair": "var(--password-fair)",
+          "--color-password-good": "var(--password-good)",
+          "--color-password-strong": "var(--password-strong)"
+        },
+        "light": {
+          "password-weak": "oklch(0.577 0.245 27.325)",
+          "password-fair": "oklch(0.705 0.213 47.604)",
+          "password-good": "oklch(0.795 0.184 86.047)",
+          "password-strong": "oklch(0.627 0.194 149.214)"
+        },
+        "dark": {
+          "password-weak": "oklch(0.704 0.191 22.216)",
+          "password-fair": "oklch(0.75 0.183 55.934)",
+          "password-good": "oklch(0.852 0.199 91.936)",
+          "password-strong": "oklch(0.723 0.219 149.579)"
+        }
+      },
+      "categories": [
+        "forms",
+        "authentication",
+        "password"
+      ],
+      "docs": "Icons default to HugeIcons (@hugeicons/vue + @hugeicons/core-free-icons). To use another icon library from your components.json, pass custom icons via the component slots (#visible-icon, #hidden-icon, #copy-icon, #copied-icon, #icon, #met-icon, #unmet-icon) or replace the icon imports."
+    },
+    {
+      "name": "password-form",
+      "type": "registry:block",
+      "title": "Password Form",
+      "description": "Responsive create/change password form block with strength meter, live requirements checklist, secure generator, and confirmation validation.",
+      "dependencies": [
+        "@hugeicons/vue",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "card",
+        "button",
+        "field",
+        "separator",
+        "https://ducconit.github.io/shadcn-vue-registry/r/password.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/password-form/PasswordForm.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/password-form/index.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "authentication",
+        "forms",
+        "password"
+      ],
+      "docs": "Icons default to HugeIcons (@hugeicons/vue + @hugeicons/core-free-icons). Ensure password.json is installed via the registry URL or ducconit/shadcn-vue-registry/password."
+    }
+  ]
+}
