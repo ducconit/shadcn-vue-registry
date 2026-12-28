@@ -1,3 +1,8 @@
+---
+title: Icons (HugeIcons Default)
+description: How shadcn-vue Registry defaults to HugeIcons and how to swap in Lucide, Tabler, Phosphor, or RemixIcon using named component slots.
+---
+
 # Icons (HugeIcons Default)
 
 This registry is configured with **`iconLibrary: "hugeicons"`** in `components.json`. All components and blocks default to:

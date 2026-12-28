@@ -1,48 +1,79 @@
-# Password
+---
+title: Password
+description: Composable password input primitives with visibility toggle, strength meter, live checklist, copy action, and secure password generator. Defaults to HugeIcons.
+outline: [2, 3]
+---
 
-A composable password input suite and responsive password form block built on shadcn-vue `InputGroup`, `Field`, and `Card`, with **HugeIcons** defaults.
+<ComponentHeader
+  title="Password"
+  description="Composable password input primitives with visibility toggle, strength meter, live requirements checklist, copy action, and secure password generator."
+  registry-item="password"
+  type="ui"
+/>
+
+<ComponentPreview demo="password-strength">
+  <template #code>
+
+<<< @/.vitepress/theme/components/demos/PasswordStrengthDemo.vue
+
+  </template>
+</ComponentPreview>
 
 ## Installation
 
-### Password Primitives (`password`)
+<InstallTabs
+  item="password"
+  :dependencies="['@hugeicons/vue', '@hugeicons/core-free-icons', '@vueuse/core']"
+  :registry-dependencies="['input-group']"
+  :has-css-vars="true"
+/>
 
-<InstallTabs item="password" />
+## Usage
 
-### Password Form Block (`password-form`)
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { Password, PasswordInput } from '@/components/ui/password'
 
-<InstallTabs item="password-form" />
+const password = ref('')
+</script>
 
----
-
-## Live Preview — Responsive Form Block (`password-form`)
-
-Switch between **Mobile (`375px`)**, **Tablet (`768px`)**, and **Desktop (`100%`)** in the toolbar to inspect how the layout adapts across breakpoints inside an isolated `<iframe>`.
-
-<ComponentPreview demo="password-form" />
-
----
+<template>
+  <Password v-model="password">
+    <PasswordInput placeholder="Enter your password" />
+  </Password>
+</template>
+```
 
 ## Examples
 
-### Basic Password Input
+### Basic
 
 `<PasswordInput>` renders `<PasswordToggle />` automatically when no default slot content is provided.
 
-<ComponentPreview demo="password-basic" />
+<ComponentPreview demo="password-basic">
+  <template #code>
 
-### Strength Meter & Requirements Checklist
+<<< @/.vitepress/theme/components/demos/PasswordBasicDemo.vue
 
-Combine `PasswordStrength` and `PasswordRequirements` inside `Password` for live feedback.
+  </template>
+</ComponentPreview>
 
-<ComponentPreview demo="password-strength" />
+### Generator & Copy
 
-### Secure Password Generator & Copy Action
+Combine `PasswordGenerate` (`crypto.getRandomValues`) and `PasswordCopy` inside `PasswordInput`.
 
-Use `PasswordGenerate` (`crypto.getRandomValues`) and `PasswordCopy` together inside `PasswordInput`.
+<ComponentPreview demo="password-generator">
+  <template #code>
 
-<ComponentPreview demo="password-generator" />
+<<< @/.vitepress/theme/components/demos/PasswordGeneratorDemo.vue
 
----
+  </template>
+</ComponentPreview>
+
+### Responsive Form Block
+
+Need a full create/change password flow with confirmation validation and a live security checklist sidebar? See the [Password Form block](/components/password-form).
 
 ## API Reference
 

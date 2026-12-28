@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#27272a" stroke-width="1" stroke-opacity="0.45" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#09090b" />
+  <rect width="1200" height="630" fill="url(#grid)" />
+  <rect x="64" y="64" width="1072" height="502" rx="24" fill="#09090b" fill-opacity="0.82" stroke="#27272a" stroke-width="1.5" />
+
+  <!-- Brand Mark -->
+  <rect x="128" y="140" width="72" height="72" rx="18" fill="#fafafa" />
+  <line x1="176" y1="160" x2="152" y2="191" stroke="#09090b" stroke-width="6" stroke-linecap="round" />
+  <line x1="180" y1="177" x2="167" y2="193" stroke="#52525b" stroke-width="5.5" stroke-linecap="round" />
+  <line x1="147" y1="165" x2="158" y2="165" stroke="#09090b" stroke-width="5.5" stroke-linecap="round" />
+
+  <!-- Badge -->
+  <rect x="220" y="156" width="184" height="40" rx="20" fill="#18181b" stroke="#27272a" />
+  <text x="312" y="182" text-anchor="middle" fill="#a1a1aa" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="18" font-weight="500">MIT Open Source</text>
+
+  <!-- Title & Subtitle -->
+  <text x="128" y="305" fill="#fafafa" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="72" font-weight="700" letter-spacing="-0.03em">shadcn-vue Registry</text>
+  <text x="128" y="370" fill="#a1a1aa" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="30" font-weight="400">Open-source Vue 3 components &amp; blocks · HugeIcons defaults · MIT</text>
+
+  <!-- Footer -->
+  <line x1="128" y1="454" x2="1072" y2="454" stroke="#27272a" stroke-width="1" />
+  <text x="128" y="504" fill="#fafafa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22">ducconit.github.io/shadcn-vue-registry</text>
+  <text x="1072" y="504" text-anchor="end" fill="#71717a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">llms.txt · registry.json</text>
+</svg>

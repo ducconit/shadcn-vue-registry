@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .bg { fill: #09090b; }
+    .fg { stroke: #fafafa; }
+    .accent { stroke: #a1a1aa; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #fafafa; }
+      .fg { stroke: #09090b; }
+      .accent { stroke: #52525b; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="8" />
+  <line class="fg" x1="21.5" y1="9" x2="10.5" y2="23" stroke-width="2.6" stroke-linecap="round" />
+  <line class="accent" x1="23" y1="16.5" x2="17.5" y2="23.5" stroke-width="2.4" stroke-linecap="round" />
+  <path class="fg" d="M8.5 11.5L13 11.5" stroke-width="2.4" stroke-linecap="round" />
+</svg>

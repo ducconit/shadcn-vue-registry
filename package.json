@@ -3,18 +3,25 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Custom shadcn-vue component registry with VitePress documentation and responsive previews.",
+  "license": "MIT",
+  "description": "An open-source component and block registry built for shadcn-vue with HugeIcons defaults, VitePress docs, and responsive 3-device previews.",
+  "homepage": "https://ducconit.github.io/shadcn-vue-registry/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ducconit/shadcn-vue-registry.git"
+  },
   "scripts": {
     "registry:build": "shadcn-vue build ./registry.json --output ./docs/public/r",
+    "llms:build": "node scripts/generate-llms.mjs",
     "docs:dev": "vitepress dev docs",
-    "docs:build": "pnpm registry:build && vitepress build docs",
+    "docs:build": "pnpm registry:build && pnpm llms:build && vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "^4.5.2",
     "@hugeicons/vue": "^1.0.9",
-    "@vueuse/core": "^13.9.0",
+    "@vueuse/core": "^13.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.5.2",

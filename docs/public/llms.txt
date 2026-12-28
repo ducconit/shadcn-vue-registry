@@ -1,0 +1,27 @@
+# shadcn-vue Registry
+
+> An open-source (MIT) component and block registry built for shadcn-vue. Crafted with Vue 3, TypeScript, Tailwind CSS v4, Reka UI primitives, and HugeIcons defaults (with named icon slots for swapping any icon library). Supports GitHub shorthand, hosted JSON URLs, `@ducconit` namespace config, MCP Server discovery, and responsive 3-device live previews (Mobile 375px / Tablet 768px / Desktop 100%).
+
+## Docs
+
+- [Getting Started](https://ducconit.github.io/shadcn-vue-registry/guide/getting-started.html): Install via GitHub shorthand, hosted URL, `@ducconit` namespace, MCP Server, or llms.txt.
+- [Icons (HugeIcons Default)](https://ducconit.github.io/shadcn-vue-registry/guide/icons.html): Default `@hugeicons/vue` + `@hugeicons/core-free-icons` setup and slot overrides for Lucide, Tabler, Phosphor, and RemixIcon.
+- [Components & Blocks Overview](https://ducconit.github.io/shadcn-vue-registry/components/): Searchable, filterable directory of all published UI primitives and blocks.
+- [Blocks Showcase](https://ducconit.github.io/shadcn-vue-registry/blocks/): Full-width block viewer with Desktop/Tablet/Mobile preview, resize handle, reload, fullscreen, and multi-file code explorer.
+
+## Components & Blocks
+
+- [Password](https://ducconit.github.io/shadcn-vue-registry/components/password.html): `password` (`registry:ui`). Composable password input with visibility toggle, strength meter, requirements checklist, copy action, and secure password generator. Defaults to HugeIcons. Categories: forms, authentication, password. JSON: https://ducconit.github.io/shadcn-vue-registry/r/password.json | CLI: `pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/password`
+- [Password Form](https://ducconit.github.io/shadcn-vue-registry/components/password-form.html): `password-form` (`registry:block`). Responsive create/change password form block with strength meter, live requirements checklist, secure generator, and confirmation validation. Categories: authentication, forms, password. JSON: https://ducconit.github.io/shadcn-vue-registry/r/password-form.json | CLI: `pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/password-form`
+
+## Registry Endpoints & Schemas
+
+- [Registry Index JSON](https://ducconit.github.io/shadcn-vue-registry/r/registry.json): Full machine-readable index of all registry items.
+- [shadcn-vue Registry Schema](https://shadcn-vue.com/schema/registry.json): JSON Schema specification for `registry.json`.
+- [shadcn-vue Registry Item Schema](https://shadcn-vue.com/schema/registry-item.json): JSON Schema specification for individual item payloads.
+
+## Full Context & Source
+
+- [llms-full.txt](https://ducconit.github.io/shadcn-vue-registry/llms-full.txt): Complete documentation pages, `registry.json`, and full source code of every registry item.
+- [GitHub Repository](https://github.com/ducconit/shadcn-vue-registry): Source code, issues, and MIT license.
+- [MIT License](https://github.com/ducconit/shadcn-vue-registry/blob/main/LICENSE): Permissive open-source license.

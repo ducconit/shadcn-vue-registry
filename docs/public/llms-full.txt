@@ -1,0 +1,1550 @@
+# shadcn-vue Registry — Full Context
+
+> Open-source (MIT) shadcn-vue component and block registry by ducconit.
+> Docs: https://ducconit.github.io/shadcn-vue-registry/
+> Repo: https://github.com/ducconit/shadcn-vue-registry
+> Registry Index: https://ducconit.github.io/shadcn-vue-registry/r/registry.json
+> Concise Index: https://ducconit.github.io/shadcn-vue-registry/llms.txt
+
+---
+
+# Getting Started
+
+This repository is an open-source (**MIT License**) **shadcn-vue** component registry hosted on GitHub Pages with built JSON payloads under `/r/{name}.json`.
+
+## Prerequisites
+
+- Vue 3 + Tailwind CSS v4 project initialized with `shadcn-vue` (`components.json`).
+- Default icon setup uses **HugeIcons** (`@hugeicons/vue` and `@hugeicons/core-free-icons`). See the [Icons guide](/guide/icons) for details and slot overrides.
+
+## Option 1: Install from GitHub (Zero-config)
+
+Because `registry.json` sits at the repository root, you can install directly without editing `components.json`:
+
+::: code-group
+
+```bash [pnpm]
+pnpm dlx shadcn-vue@latest search ducconit/shadcn-vue-registry
+pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/password
+pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/password-form
+```
+
+```bash [npm]
+npx shadcn-vue@latest search ducconit/shadcn-vue-registry
+npx shadcn-vue@latest add ducconit/shadcn-vue-registry/password
+npx shadcn-vue@latest add ducconit/shadcn-vue-registry/password-form
+```
+
+```bash [yarn]
+yarn dlx shadcn-vue@latest search ducconit/shadcn-vue-registry
+yarn dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/password
+yarn dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/password-form
+```
+
+```bash [bun]
+bunx --bun shadcn-vue@latest search ducconit/shadcn-vue-registry
+bunx --bun shadcn-vue@latest add ducconit/shadcn-vue-registry/password
+bunx --bun shadcn-vue@latest add ducconit/shadcn-vue-registry/password-form
+```
+
+:::
+
+## Option 2: Install via Hosted Registry URL
+
+::: code-group
+
+```bash [pnpm]
+pnpm dlx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/password.json
+pnpm dlx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/password-form.json
+```
+
+```bash [npm]
+npx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/password.json
+npx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/password-form.json
+```
+
+```bash [yarn]
+yarn dlx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/password.json
+yarn dlx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/password-form.json
+```
+
+```bash [bun]
+bunx --bun shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/password.json
+bunx --bun shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/password-form.json
+```
+
+:::
+
+## Option 3: Configure `@ducconit` Namespace
+
+Add the registry namespace to your project's `components.json`:
+
+```json
+{
+  "registries": {
+    "@ducconit": "https://ducconit.github.io/shadcn-vue-registry/r/{name}.json"
+  }
+}
+```
+
+Then install, search, or inspect items using `@ducconit`:
+
+::: code-group
+
+```bash [pnpm]
+pnpm dlx shadcn-vue@latest search @ducconit
+pnpm dlx shadcn-vue@latest view @ducconit/password
+pnpm dlx shadcn-vue@latest add @ducconit/password
+pnpm dlx shadcn-vue@latest add @ducconit/password-form
+```
+
+```bash [npm]
+npx shadcn-vue@latest search @ducconit
+npx shadcn-vue@latest view @ducconit/password
+npx shadcn-vue@latest add @ducconit/password
+npx shadcn-vue@latest add @ducconit/password-form
+```
+
+```bash [yarn]
+yarn dlx shadcn-vue@latest search @ducconit
+yarn dlx shadcn-vue@latest view @ducconit/password
+yarn dlx shadcn-vue@latest add @ducconit/password
+yarn dlx shadcn-vue@latest add @ducconit/password-form
+```
+
+```bash [bun]
+bunx --bun shadcn-vue@latest search @ducconit
+bunx --bun shadcn-vue@latest view @ducconit/password
+bunx --bun shadcn-vue@latest add @ducconit/password
+bunx --bun shadcn-vue@latest add @ducconit/password-form
+```
+
+:::
+
+## Using with shadcn MCP Server & AI Assistants (`llms.txt`)
+
+Once `@ducconit` is configured in `components.json`, any MCP-enabled assistant configured with `shadcn-vue mcp init` can automatically discover and install components from this registry.
+
+This site also publishes standard [llmstxt.org](https://llmstxt.org/) files for AI coding tools:
+
+- **Concise index:** `https://ducconit.github.io/shadcn-vue-registry/llms.txt`
+- **Full docs & source bundle:** `https://ducconit.github.io/shadcn-vue-registry/llms-full.txt`
+
+---
+
+# Icons (HugeIcons Default)
+
+This registry is configured with **`iconLibrary: "hugeicons"`** in `components.json`. All components and blocks default to:
+
+- `@hugeicons/vue` (`HugeiconsIcon`)
+- `@hugeicons/core-free-icons`
+
+When you install an item into a project using the `shadcn-vue` CLI, dependencies are handled according to your project's `components.json`.
+
+## Default Icons Used
+
+| Component | Icon Name |
+| --- | --- |
+| `PasswordToggle` | `ViewIcon`, `ViewOffSlashIcon` |
+| `PasswordCopy` | `Copy01Icon`, `Tick02Icon` |
+| `PasswordGenerate` | `RefreshIcon` |
+| `PasswordRequirements` | `Tick02Icon`, `Cancel01Icon` |
+| `PasswordForm` | `LockPasswordIcon`, `Tick02Icon` |
+
+## Using Another Icon Library (Lucide, Tabler, Phosphor, RemixIcon)
+
+The `shadcn-vue` CLI's automatic icon transformer only rewrites Lucide imports from the official registry. To keep this registry flexible for every Vue project, every `Password*` component exposes **named icon slots**.
+
+Example using `@lucide/vue`:
+
+```vue
+<script setup lang="ts">
+import { CheckIcon, CopyIcon, EyeIcon, EyeOffIcon, RefreshCwIcon, XIcon } from '@lucide/vue'
+import {
+  Password,
+  PasswordCopy,
+  PasswordGenerate,
+  PasswordInput,
+  PasswordRequirements,
+  PasswordToggle,
+} from '@/components/ui/password'
+</script>
+
+<template>
+  <Password>
+    <PasswordInput placeholder="Enter password">
+      <PasswordGenerate>
+        <template #icon><RefreshCwIcon /></template>
+      </PasswordGenerate>
+      <PasswordCopy>
+        <template #copy-icon><CopyIcon /></template>
+        <template #copied-icon><CheckIcon /></template>
+      </PasswordCopy>
+      <PasswordToggle>
+        <template #visible-icon><EyeOffIcon /></template>
+        <template #hidden-icon><EyeIcon /></template>
+      </PasswordToggle>
+    </PasswordInput>
+    <PasswordRequirements>
+      <template #met-icon><CheckIcon class="size-3.5" /></template>
+      <template #unmet-icon><XIcon class="size-3.5" /></template>
+    </PasswordRequirements>
+  </Password>
+</template>
+```
+
+> **Tip:** If your project uses another icon library and you don't want `@hugeicons/*` installed, you can remove the unused HugeIcons imports inside the copied `password` files after adding them.
+
+---
+
+<ComponentHeader
+  title="Password"
+  description="Composable password input primitives with visibility toggle, strength meter, live requirements checklist, copy action, and secure password generator."
+  registry-item="password"
+  type="ui"
+/>
+
+<ComponentPreview demo="password-strength">
+  <template #code>
+
+<<< @/.vitepress/theme/components/demos/PasswordStrengthDemo.vue
+
+  </template>
+</ComponentPreview>
+
+## Installation
+
+<InstallTabs
+  item="password"
+  :dependencies="['@hugeicons/vue', '@hugeicons/core-free-icons', '@vueuse/core']"
+  :registry-dependencies="['input-group']"
+  :has-css-vars="true"
+/>
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { Password, PasswordInput } from '@/components/ui/password'
+
+const password = ref('')
+</script>
+
+<template>
+  <Password v-model="password">
+    <PasswordInput placeholder="Enter your password" />
+  </Password>
+</template>
+```
+
+## Examples
+
+### Basic
+
+`<PasswordInput>` renders `<PasswordToggle />` automatically when no default slot content is provided.
+
+<ComponentPreview demo="password-basic">
+  <template #code>
+
+<<< @/.vitepress/theme/components/demos/PasswordBasicDemo.vue
+
+  </template>
+</ComponentPreview>
+
+### Generator & Copy
+
+Combine `PasswordGenerate` (`crypto.getRandomValues`) and `PasswordCopy` inside `PasswordInput`.
+
+<ComponentPreview demo="password-generator">
+  <template #code>
+
+<<< @/.vitepress/theme/components/demos/PasswordGeneratorDemo.vue
+
+  </template>
+</ComponentPreview>
+
+### Responsive Form Block
+
+Need a full create/change password flow with confirmation validation and a live security checklist sidebar? See the [Password Form block](/components/password-form).
+
+## API Reference
+
+### `Password`
+
+Root state provider wrapping all password subcomponents.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `modelValue` / `v-model` | `string` | `''` | Controlled password value. |
+| `defaultValue` | `string` | `''` | Initial value for uncontrolled usage. |
+| `visible` / `v-model:visible` | `boolean` | `false` | Controls plain-text visibility. |
+| `defaultVisible` | `boolean` | `false` | Initial visibility state. |
+| `disabled` | `boolean` | `false` | Disables the input and all action buttons. |
+| `invalid` | `boolean` | `false` | Sets `data-invalid` and `aria-invalid` state. |
+| `requirements` | `PasswordRequirement[]` | `DEFAULT_PASSWORD_REQUIREMENTS` | Custom validation rules for strength & checklist. |
+
+### `PasswordInput`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id`, `name` | `string` | — | Forwarded to `<input>`. |
+| `placeholder` | `string` | — | Input placeholder text. |
+| `autocomplete` | `string` | `'current-password'` | HTML autocomplete attribute. |
+| `required`, `readonly`, `disabled` | `boolean` | `false` | Standard input state flags. |
+| `ariaInvalid` | `boolean` | inherits root `invalid` | Overrides `aria-invalid`. |
+| `inputClass` | `HTMLAttributes['class']` | — | Additional classes for the inner `<input>`. |
+
+Slots:
+- `#prefix`: Optional inline-start addon content inside `InputGroupAddon`.
+- `#default`: Inline-end action buttons (defaults to `<PasswordToggle />`).
+
+### Action Components & Icon Slots
+
+| Component | Key Props | Slots |
+| --- | --- | --- |
+| `PasswordToggle` | `showLabel`, `hideLabel` | `#visible-icon`, `#hidden-icon` |
+| `PasswordCopy` | `copyLabel`, `copiedLabel` | `#copy-icon`, `#copied-icon` |
+| `PasswordGenerate` | `options`, `revealOnGenerate`, `label` | `#icon` |
+| `PasswordStrength` | `showLabel`, `labels` | — |
+| `PasswordRequirements` | `class` | `#met-icon`, `#unmet-icon` |
+
+### CSS Variables
+
+Added automatically to your CSS file by the `shadcn-vue` CLI:
+
+| Variable | Tailwind Token | Purpose |
+| --- | --- | --- |
+| `--password-weak` | `bg-password-weak` / `text-password-weak` | Weak strength segment (score 1) |
+| `--password-fair` | `bg-password-fair` / `text-password-fair` | Fair strength segment (score 2) |
+| `--password-good` | `bg-password-good` / `text-password-good` | Good strength segment (score 3) |
+| `--password-strong` | `bg-password-strong` / `text-password-strong` | Strong strength segment (score 4) & met rules |
+
+### Utility Exports
+
+- `DEFAULT_PASSWORD_REQUIREMENTS`
+- `DEFAULT_STRENGTH_LABELS`
+- `evaluatePasswordStrength(password, requirements?)`
+- `generateSecurePassword(options?)`
+- `usePasswordContext(componentName)`
+
+---
+
+<ComponentHeader
+  title="Password Form"
+  description="Responsive create/change password form block with live validation, strength meter, secure generator, and a security requirements sidebar."
+  registry-item="password-form"
+  type="block"
+/>
+
+<BlockViewer block="password-form" />
+
+## Installation
+
+<InstallTabs
+  item="password-form"
+  :dependencies="['@hugeicons/vue', '@hugeicons/core-free-icons']"
+  :registry-dependencies="['card', 'button', 'field', 'separator']"
+/>
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { PasswordForm } from '@/components/blocks/password-form'
+
+function handleSubmit(payload: { currentPassword?: string, newPassword: string }) {
+  console.log('Submitted password update', payload)
+}
+</script>
+
+<template>
+  <PasswordForm mode="change" @submit="handleSubmit" />
+</template>
+```
+
+## Responsive Behavior
+
+Switch between **Mobile (`375px`)**, **Tablet (`768px`)**, and **Desktop (`100%`)** in the Quick View toolbar above:
+
+- **Mobile (`375px`)**: Single-column stacked form with full-width action buttons.
+- **Tablet (`768px`)**: Side-by-side New Password / Confirm Password fields (`md:grid-cols-2`).
+- **Desktop (`100%`)**: Two-column split card with the form on the left and a live Security Requirements sidebar on the right (`lg:grid-cols-[1fr_280px]`).
+
+## API Reference
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `'create' \| 'change'` | `'change'` | Shows or hides the current password field and adjusts copy. |
+| `title` | `string` | contextual | Custom card header title. |
+| `description` | `string` | contextual | Custom card header description. |
+| `class` | `HTMLAttributes['class']` | — | Optional layout classes applied to the root `Card`. |
+
+### Events
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `submit` | `{ currentPassword?: string, newPassword: string }` | Emitted when validation passes (strength `Good` or `Strong` and passwords match). |
+
+---
+
+## registry.json
+
+```json
+{
+  "$schema": "https://shadcn-vue.com/schema/registry.json",
+  "name": "ducconit",
+  "homepage": "https://ducconit.github.io/shadcn-vue-registry",
+  "items": [
+    {
+      "name": "password",
+      "type": "registry:ui",
+      "title": "Password",
+      "description": "Composable password input with visibility toggle, strength meter, requirements checklist, copy action, and secure password generator. Defaults to HugeIcons.",
+      "dependencies": [
+        "@hugeicons/vue",
+        "@hugeicons/core-free-icons",
+        "@vueuse/core"
+      ],
+      "registryDependencies": [
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/password/context.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/Password.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/PasswordInput.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/PasswordToggle.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/PasswordCopy.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/PasswordGenerate.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/PasswordStrength.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/PasswordRequirements.vue",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/default/ui/password/index.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "--color-password-weak": "var(--password-weak)",
+          "--color-password-fair": "var(--password-fair)",
+          "--color-password-good": "var(--password-good)",
+          "--color-password-strong": "var(--password-strong)"
+        },
+        "light": {
+          "password-weak": "oklch(0.577 0.245 27.325)",
+          "password-fair": "oklch(0.705 0.213 47.604)",
+          "password-good": "oklch(0.795 0.184 86.047)",
+          "password-strong": "oklch(0.627 0.194 149.214)"
+        },
+        "dark": {
+          "password-weak": "oklch(0.704 0.191 22.216)",
+          "password-fair": "oklch(0.75 0.183 55.934)",
+          "password-good": "oklch(0.852 0.199 91.936)",
+          "password-strong": "oklch(0.723 0.219 149.579)"
+        }
+      },
+      "categories": [
+        "forms",
+        "authentication",
+        "password"
+      ],
+      "docs": "Icons default to HugeIcons (@hugeicons/vue + @hugeicons/core-free-icons). To use another icon library from your components.json, pass custom icons via the component slots (#visible-icon, #hidden-icon, #copy-icon, #copied-icon, #icon, #met-icon, #unmet-icon) or replace the icon imports."
+    },
+    {
+      "name": "password-form",
+      "type": "registry:block",
+      "title": "Password Form",
+      "description": "Responsive create/change password form block with strength meter, live requirements checklist, secure generator, and confirmation validation.",
+      "dependencies": [
+        "@hugeicons/vue",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "card",
+        "button",
+        "field",
+        "separator",
+        "https://ducconit.github.io/shadcn-vue-registry/r/password.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/password-form/PasswordForm.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/password-form/index.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "authentication",
+        "forms",
+        "password"
+      ],
+      "docs": "Icons default to HugeIcons (@hugeicons/vue + @hugeicons/core-free-icons). Ensure password.json is installed via the registry URL or ducconit/shadcn-vue-registry/password."
+    }
+  ]
+}
+```
+
+---
+
+## Item: password (registry:ui)
+
+Composable password input with visibility toggle, strength meter, requirements checklist, copy action, and secure password generator. Defaults to HugeIcons.
+
+- Hosted JSON: https://ducconit.github.io/shadcn-vue-registry/r/password.json
+- Install (GitHub): `pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/password`
+- Install (URL): `pnpm dlx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/password.json`
+- Install (Namespace): `pnpm dlx shadcn-vue@latest add @ducconit/password`
+
+Dependencies: `@hugeicons/vue`, `@hugeicons/core-free-icons`, `@vueuse/core`
+
+Registry dependencies: `input-group`
+
+### registry/default/ui/password/context.ts (`registry:ui`)
+
+```ts
+import type { ComputedRef, InjectionKey, Ref } from 'vue'
+import { inject } from 'vue'
+
+export interface PasswordRequirement {
+  id: string
+  label: string
+  test: (password: string) => boolean
+}
+
+export interface PasswordRequirementResult extends PasswordRequirement {
+  met: boolean
+}
+
+export type PasswordStrengthLevel = 0 | 1 | 2 | 3 | 4
+
+export interface PasswordStrengthResult {
+  score: PasswordStrengthLevel
+  label: string
+  percentage: number
+  metCount: number
+  totalCount: number
+  results: PasswordRequirementResult[]
+}
+
+export interface PasswordGeneratorOptions {
+  length?: number
+  uppercase?: boolean
+  lowercase?: boolean
+  numbers?: boolean
+  symbols?: boolean
+}
+
+export interface PasswordContext {
+  modelValue: Ref<string>
+  visible: Ref<boolean>
+  disabled: ComputedRef<boolean>
+  invalid: ComputedRef<boolean>
+  copied: Ref<boolean>
+  requirements: ComputedRef<PasswordRequirementResult[]>
+  strength: ComputedRef<PasswordStrengthResult>
+  toggleVisibility: () => void
+  copyPassword: () => Promise<boolean>
+  generatePassword: (options?: PasswordGeneratorOptions, reveal?: boolean) => string
+}
+
+export const PASSWORD_CONTEXT_KEY: InjectionKey<PasswordContext> = Symbol('PASSWORD_CONTEXT')
+
+export const DEFAULT_PASSWORD_REQUIREMENTS: PasswordRequirement[] = [
+  {
+    id: 'min-length',
+    label: 'At least 8 characters',
+    test: password => password.length >= 8,
+  },
+  {
+    id: 'lowercase',
+    label: 'At least one lowercase letter',
+    test: password => /[a-z]/.test(password),
+  },
+  {
+    id: 'uppercase',
+    label: 'At least one uppercase letter',
+    test: password => /[A-Z]/.test(password),
+  },
+  {
+    id: 'number',
+    label: 'At least one number',
+    test: password => /\d/.test(password),
+  },
+  {
+    id: 'symbol',
+    label: 'At least one special character',
+    test: password => /[^A-Za-z0-9]/.test(password),
+  },
+]
+
+export const DEFAULT_STRENGTH_LABELS: Record<PasswordStrengthLevel, string> = {
+  0: 'Empty',
+  1: 'Weak',
+  2: 'Fair',
+  3: 'Good',
+  4: 'Strong',
+}
+
+export function evaluatePasswordStrength(
+  password: string,
+  requirements: PasswordRequirement[] = DEFAULT_PASSWORD_REQUIREMENTS,
+): PasswordStrengthResult {
+  const results = requirements.map(rule => ({
+    ...rule,
+    met: rule.test(password),
+  }))
+
+  const totalCount = results.length
+  const metCount = results.filter(item => item.met).length
+
+  if (!password) {
+    return {
+      score: 0,
+      label: DEFAULT_STRENGTH_LABELS[0],
+      percentage: 0,
+      metCount: 0,
+      totalCount,
+      results,
+    }
+  }
+
+  const ratio = totalCount > 0 ? metCount / totalCount : 0
+  let score: PasswordStrengthLevel = 1
+
+  if (ratio >= 1 && password.length >= 10) {
+    score = 4
+  }
+  else if (ratio >= 0.8) {
+    score = 3
+  }
+  else if (ratio >= 0.5) {
+    score = 2
+  }
+  else {
+    score = 1
+  }
+
+  return {
+    score,
+    label: DEFAULT_STRENGTH_LABELS[score],
+    percentage: (score / 4) * 100,
+    metCount,
+    totalCount,
+    results,
+  }
+}
+
+function getCryptoRandomInt(max: number): number {
+  if (max <= 1)
+    return 0
+
+  const cryptoObj = globalThis.crypto
+  if (cryptoObj && typeof cryptoObj.getRandomValues === 'function') {
+    const array = new Uint32Array(1)
+    const limit = Math.floor(0x100000000 / max) * max
+    let value = 0
+    do {
+      cryptoObj.getRandomValues(array)
+      value = array[0] ?? 0
+    } while (value >= limit)
+    return value % max
+  }
+
+  return Math.floor(Math.random() * max)
+}
+
+export function generateSecurePassword(options: PasswordGeneratorOptions = {}): string {
+  const {
+    length = 16,
+    uppercase = true,
+    lowercase = true,
+    numbers = true,
+    symbols = true,
+  } = options
+
+  const charsets: string[] = []
+  if (lowercase)
+    charsets.push('abcdefghijkmnopqrstuvwxyz')
+  if (uppercase)
+    charsets.push('ABCDEFGHJKLMNPQRSTUVWXYZ')
+  if (numbers)
+    charsets.push('23456789')
+  if (symbols)
+    charsets.push('!@#$%^&*()-_=+[]{}?')
+
+  if (charsets.length === 0) {
+    charsets.push('abcdefghijkmnopqrstuvwxyz', 'ABCDEFGHJKLMNPQRSTUVWXYZ', '23456789')
+  }
+
+  const targetLength = Math.max(length, charsets.length)
+  const pool = charsets.join('')
+  const chars: string[] = []
+
+  for (const charset of charsets) {
+    chars.push(charset[getCryptoRandomInt(charset.length)]!)
+  }
+
+  while (chars.length < targetLength) {
+    chars.push(pool[getCryptoRandomInt(pool.length)]!)
+  }
+
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = getCryptoRandomInt(i + 1)
+    const temp = chars[i]!
+    chars[i] = chars[j]!
+    chars[j] = temp
+  }
+
+  return chars.join('')
+}
+
+export function usePasswordContext(componentName: string): PasswordContext {
+  const context = inject(PASSWORD_CONTEXT_KEY, null)
+  if (!context) {
+    throw new Error(`<${componentName}> must be used inside a <Password> component.`)
+  }
+  return context
+}
+```
+
+### registry/default/ui/password/Password.vue (`registry:ui`)
+
+```vue
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import type { PasswordGeneratorOptions, PasswordRequirement } from './context'
+import { useVModel } from '@vueuse/core'
+import { computed, onBeforeUnmount, provide, ref } from 'vue'
+import { cn } from '@/lib/utils'
+import {
+  DEFAULT_PASSWORD_REQUIREMENTS,
+  evaluatePasswordStrength,
+  generateSecurePassword,
+  PASSWORD_CONTEXT_KEY,
+} from './context'
+
+const props = withDefaults(defineProps<{
+  modelValue?: string
+  defaultValue?: string
+  visible?: boolean
+  defaultVisible?: boolean
+  disabled?: boolean
+  invalid?: boolean
+  requirements?: PasswordRequirement[]
+  class?: HTMLAttributes['class']
+}>(), {
+  defaultValue: '',
+  defaultVisible: false,
+  disabled: false,
+  invalid: false,
+})
+
+const emits = defineEmits<{
+  (e: 'update:modelValue', value: string): void
+  (e: 'update:visible', value: boolean): void
+}>()
+
+const rawModelValue = useVModel(props, 'modelValue', emits, {
+  passive: true,
+  defaultValue: props.defaultValue,
+})
+
+const rawVisible = useVModel(props, 'visible', emits, {
+  passive: true,
+  defaultValue: props.defaultVisible,
+})
+
+const modelValue = computed<string>({
+  get: () => rawModelValue.value ?? '',
+  set: (value) => {
+    rawModelValue.value = value
+  },
+})
+
+const visible = computed<boolean>({
+  get: () => rawVisible.value ?? false,
+  set: (value) => {
+    rawVisible.value = value
+  },
+})
+
+const copied = ref(false)
+let copyTimer: ReturnType<typeof setTimeout> | undefined
+
+const disabled = computed(() => props.disabled)
+const invalid = computed(() => props.invalid)
+
+const strength = computed(() =>
+  evaluatePasswordStrength(
+    modelValue.value ?? '',
+    props.requirements ?? DEFAULT_PASSWORD_REQUIREMENTS,
+  ),
+)
+
+const requirements = computed(() => strength.value.results)
+
+function toggleVisibility() {
+  if (disabled.value)
+    return
+  visible.value = !visible.value
+}
+
+async function copyPassword(): Promise<boolean> {
+  const value = modelValue.value ?? ''
+  if (!value || disabled.value)
+    return false
+
+  let success = false
+
+  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(value)
+      success = true
+    }
+    catch {
+      success = false
+    }
+  }
+
+  if (!success && typeof document !== 'undefined') {
+    const textarea = document.createElement('textarea')
+    textarea.value = value
+    textarea.setAttribute('readonly', '')
+    textarea.style.position = 'fixed'
+    textarea.style.opacity = '0'
+    document.body.appendChild(textarea)
+    textarea.select()
+    try {
+      success = document.execCommand('copy')
+    }
+    catch {
+      success = false
+    }
+    document.body.removeChild(textarea)
+  }
+
+  if (success) {
+    copied.value = true
+    if (copyTimer)
+      clearTimeout(copyTimer)
+    copyTimer = setTimeout(() => {
+      copied.value = false
+    }, 1800)
+  }
+
+  return success
+}
+
+function generatePassword(options?: PasswordGeneratorOptions, reveal = true): string {
+  const nextPassword = generateSecurePassword(options)
+  modelValue.value = nextPassword
+  if (reveal)
+    visible.value = true
+  return nextPassword
+}
+
+onBeforeUnmount(() => {
+  if (copyTimer)
+    clearTimeout(copyTimer)
+})
+
+provide(PASSWORD_CONTEXT_KEY, {
+  modelValue,
+  visible,
+  disabled,
+  invalid,
+  copied,
+  requirements,
+  strength,
+  toggleVisibility,
+  copyPassword,
+  generatePassword,
+})
+</script>
+
+<template>
+  <div
+    data-slot="password"
+    :data-disabled="disabled || undefined"
+    :data-invalid="invalid || undefined"
+    :class="cn('flex flex-col gap-2', props.class)"
+  >
+    <slot :visible="visible" :strength="strength" :copied="copied" />
+  </div>
+</template>
+```
+
+### registry/default/ui/password/PasswordInput.vue (`registry:ui`)
+
+```vue
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { computed } from 'vue'
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from '@/components/ui/input-group'
+import { cn } from '@/lib/utils'
+import { usePasswordContext } from './context'
+import PasswordToggle from './PasswordToggle.vue'
+
+const props = withDefaults(defineProps<{
+  id?: string
+  name?: string
+  placeholder?: string
+  autocomplete?: string
+  required?: boolean
+  readonly?: boolean
+  disabled?: boolean
+  ariaInvalid?: boolean
+  class?: HTMLAttributes['class']
+  inputClass?: HTMLAttributes['class']
+}>(), {
+  autocomplete: 'current-password',
+  required: false,
+  readonly: false,
+  disabled: false,
+  ariaInvalid: undefined,
+})
+
+const ctx = usePasswordContext('PasswordInput')
+
+const isDisabled = computed(() => props.disabled || ctx.disabled.value)
+const isInvalid = computed(() => props.ariaInvalid ?? ctx.invalid.value)
+</script>
+
+<template>
+  <InputGroup data-slot="password-input" :class="cn('w-full', props.class)">
+    <InputGroupAddon v-if="$slots.prefix" align="inline-start">
+      <slot name="prefix" />
+    </InputGroupAddon>
+
+    <InputGroupInput
+      :id="props.id"
+      v-model="ctx.modelValue.value"
+      :name="props.name"
+      :type="ctx.visible.value ? 'text' : 'password'"
+      :placeholder="props.placeholder"
+      :autocomplete="props.autocomplete"
+      :required="props.required"
+      :readonly="props.readonly"
+      :disabled="isDisabled"
+      :aria-invalid="isInvalid || undefined"
+      :class="cn('font-sans', props.inputClass)"
+    />
+
+    <InputGroupAddon align="inline-end">
+      <slot>
+        <PasswordToggle />
+      </slot>
+    </InputGroupAddon>
+  </InputGroup>
+</template>
+```
+
+### registry/default/ui/password/PasswordToggle.vue (`registry:ui`)
+
+```vue
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { ViewIcon, ViewOffSlashIcon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import { InputGroupButton } from '@/components/ui/input-group'
+import { cn } from '@/lib/utils'
+import { usePasswordContext } from './context'
+
+const props = withDefaults(defineProps<{
+  showLabel?: string
+  hideLabel?: string
+  class?: HTMLAttributes['class']
+}>(), {
+  showLabel: 'Show password',
+  hideLabel: 'Hide password',
+})
+
+const ctx = usePasswordContext('PasswordToggle')
+</script>
+
+<template>
+  <InputGroupButton
+    data-slot="password-toggle"
+    type="button"
+    size="icon-xs"
+    :disabled="ctx.disabled.value"
+    :aria-label="ctx.visible.value ? props.hideLabel : props.showLabel"
+    :aria-pressed="ctx.visible.value"
+    :class="cn(props.class)"
+    @click="ctx.toggleVisibility"
+  >
+    <slot v-if="ctx.visible.value" name="visible-icon">
+      <HugeiconsIcon :icon="ViewOffSlashIcon" :stroke-width="2" />
+    </slot>
+    <slot v-else name="hidden-icon">
+      <HugeiconsIcon :icon="ViewIcon" :stroke-width="2" />
+    </slot>
+  </InputGroupButton>
+</template>
+```
+
+### registry/default/ui/password/PasswordCopy.vue (`registry:ui`)
+
+```vue
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { Copy01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import { InputGroupButton } from '@/components/ui/input-group'
+import { cn } from '@/lib/utils'
+import { usePasswordContext } from './context'
+
+const props = withDefaults(defineProps<{
+  copyLabel?: string
+  copiedLabel?: string
+  class?: HTMLAttributes['class']
+}>(), {
+  copyLabel: 'Copy password',
+  copiedLabel: 'Password copied',
+})
+
+const emits = defineEmits<{
+  (e: 'copy', success: boolean): void
+}>()
+
+const ctx = usePasswordContext('PasswordCopy')
+
+async function handleCopy() {
+  const success = await ctx.copyPassword()
+  emits('copy', success)
+}
+</script>
+
+<template>
+  <InputGroupButton
+    data-slot="password-copy"
+    type="button"
+    size="icon-xs"
+    :disabled="ctx.disabled.value || !ctx.modelValue.value"
+    :aria-label="ctx.copied.value ? props.copiedLabel : props.copyLabel"
+    :class="cn(props.class)"
+    @click="handleCopy"
+  >
+    <slot v-if="ctx.copied.value" name="copied-icon">
+      <HugeiconsIcon :icon="Tick02Icon" :stroke-width="2" class="text-password-strong" />
+    </slot>
+    <slot v-else name="copy-icon">
+      <HugeiconsIcon :icon="Copy01Icon" :stroke-width="2" />
+    </slot>
+  </InputGroupButton>
+</template>
+```
+
+### registry/default/ui/password/PasswordGenerate.vue (`registry:ui`)
+
+```vue
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import type { PasswordGeneratorOptions } from './context'
+import { RefreshIcon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import { InputGroupButton } from '@/components/ui/input-group'
+import { cn } from '@/lib/utils'
+import { usePasswordContext } from './context'
+
+const props = withDefaults(defineProps<{
+  options?: PasswordGeneratorOptions
+  revealOnGenerate?: boolean
+  label?: string
+  class?: HTMLAttributes['class']
+}>(), {
+  revealOnGenerate: true,
+  label: 'Generate strong password',
+})
+
+const emits = defineEmits<{
+  (e: 'generate', value: string): void
+}>()
+
+const ctx = usePasswordContext('PasswordGenerate')
+
+function handleGenerate() {
+  const value = ctx.generatePassword(props.options, props.revealOnGenerate)
+  emits('generate', value)
+}
+</script>
+
+<template>
+  <InputGroupButton
+    data-slot="password-generate"
+    type="button"
+    size="icon-xs"
+    :disabled="ctx.disabled.value"
+    :aria-label="props.label"
+    :title="props.label"
+    :class="cn(props.class)"
+    @click="handleGenerate"
+  >
+    <slot name="icon">
+      <HugeiconsIcon :icon="RefreshIcon" :stroke-width="2" />
+    </slot>
+  </InputGroupButton>
+</template>
+```
+
+### registry/default/ui/password/PasswordStrength.vue (`registry:ui`)
+
+```vue
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import type { PasswordStrengthLevel } from './context'
+import { computed } from 'vue'
+import { cn } from '@/lib/utils'
+import { DEFAULT_STRENGTH_LABELS, usePasswordContext } from './context'
+
+const props = withDefaults(defineProps<{
+  showLabel?: boolean
+  labels?: Record<PasswordStrengthLevel, string>
+  class?: HTMLAttributes['class']
+}>(), {
+  showLabel: true,
+})
+
+const ctx = usePasswordContext('PasswordStrength')
+
+const score = computed(() => ctx.strength.value.score)
+
+const labelText = computed(() => {
+  const map = props.labels ?? DEFAULT_STRENGTH_LABELS
+  return map[score.value]
+})
+
+const barColorClass = computed(() => {
+  switch (score.value) {
+    case 1:
+      return 'bg-password-weak'
+    case 2:
+      return 'bg-password-fair'
+    case 3:
+      return 'bg-password-good'
+    case 4:
+      return 'bg-password-strong'
+    default:
+      return 'bg-muted'
+  }
+})
+
+const textColorClass = computed(() => {
+  switch (score.value) {
+    case 1:
+      return 'text-password-weak'
+    case 2:
+      return 'text-password-fair'
+    case 3:
+      return 'text-password-good'
+    case 4:
+      return 'text-password-strong'
+    default:
+      return 'text-muted-foreground'
+  }
+})
+</script>
+
+<template>
+  <div data-slot="password-strength" :class="cn('flex flex-col gap-1.5', props.class)">
+    <div
+      role="progressbar"
+      :aria-valuenow="score"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      :aria-label="`Password strength: ${labelText}`"
+      class="grid grid-cols-4 gap-1.5"
+    >
+      <div
+        v-for="segment in 4"
+        :key="segment"
+        :class="cn(
+          'h-1.5 rounded-full transition-colors duration-200',
+          segment <= score ? barColorClass : 'bg-muted',
+        )"
+      />
+    </div>
+    <div v-if="props.showLabel" class="flex items-center justify-between text-xs">
+      <span class="text-muted-foreground">Password strength</span>
+      <span :class="cn('font-medium', textColorClass)">
+        {{ score === 0 ? 'Enter password' : labelText }}
+      </span>
+    </div>
+  </div>
+</template>
+```
+
+### registry/default/ui/password/PasswordRequirements.vue (`registry:ui`)
+
+```vue
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { Cancel01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import { cn } from '@/lib/utils'
+import { usePasswordContext } from './context'
+
+const props = defineProps<{
+  class?: HTMLAttributes['class']
+}>()
+
+const ctx = usePasswordContext('PasswordRequirements')
+</script>
+
+<template>
+  <ul
+    data-slot="password-requirements"
+    aria-live="polite"
+    :class="cn('flex flex-col gap-1.5 text-xs', props.class)"
+  >
+    <li
+      v-for="rule in ctx.requirements.value"
+      :key="rule.id"
+      :data-met="rule.met || undefined"
+      :class="cn(
+        'flex items-center gap-2 transition-colors',
+        rule.met ? 'text-foreground' : 'text-muted-foreground',
+      )"
+    >
+      <span
+        :class="cn(
+          'inline-flex size-4 shrink-0 items-center justify-center',
+          rule.met ? 'text-password-strong' : 'text-muted-foreground',
+        )"
+        aria-hidden="true"
+      >
+        <slot v-if="rule.met" name="met-icon">
+          <HugeiconsIcon :icon="Tick02Icon" :stroke-width="2" class="size-3.5" />
+        </slot>
+        <slot v-else name="unmet-icon">
+          <HugeiconsIcon :icon="Cancel01Icon" :stroke-width="2" class="size-3.5" />
+        </slot>
+      </span>
+      <span>{{ rule.label }}</span>
+    </li>
+  </ul>
+</template>
+```
+
+### registry/default/ui/password/index.ts (`registry:ui`)
+
+```ts
+export {
+  DEFAULT_PASSWORD_REQUIREMENTS,
+  DEFAULT_STRENGTH_LABELS,
+  evaluatePasswordStrength,
+  generateSecurePassword,
+  PASSWORD_CONTEXT_KEY,
+  usePasswordContext,
+} from './context'
+export type {
+  PasswordContext,
+  PasswordGeneratorOptions,
+  PasswordRequirement,
+  PasswordRequirementResult,
+  PasswordStrengthLevel,
+  PasswordStrengthResult,
+} from './context'
+export { default as Password } from './Password.vue'
+export { default as PasswordCopy } from './PasswordCopy.vue'
+export { default as PasswordGenerate } from './PasswordGenerate.vue'
+export { default as PasswordInput } from './PasswordInput.vue'
+export { default as PasswordRequirements } from './PasswordRequirements.vue'
+export { default as PasswordStrength } from './PasswordStrength.vue'
+export { default as PasswordToggle } from './PasswordToggle.vue'
+```
+
+---
+
+## Item: password-form (registry:block)
+
+Responsive create/change password form block with strength meter, live requirements checklist, secure generator, and confirmation validation.
+
+- Hosted JSON: https://ducconit.github.io/shadcn-vue-registry/r/password-form.json
+- Install (GitHub): `pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/password-form`
+- Install (URL): `pnpm dlx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/password-form.json`
+- Install (Namespace): `pnpm dlx shadcn-vue@latest add @ducconit/password-form`
+
+Dependencies: `@hugeicons/vue`, `@hugeicons/core-free-icons`
+
+Registry dependencies: `card`, `button`, `field`, `separator`, `https://ducconit.github.io/shadcn-vue-registry/r/password.json`
+
+### registry/default/blocks/password-form/PasswordForm.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { LockPasswordIcon, Tick02Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import { computed, ref } from 'vue'
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from '@/components/ui/field'
+import {
+  DEFAULT_PASSWORD_REQUIREMENTS,
+  evaluatePasswordStrength,
+  Password,
+  PasswordCopy,
+  PasswordGenerate,
+  PasswordInput,
+  PasswordRequirements,
+  PasswordStrength,
+  PasswordToggle,
+} from '@/components/ui/password'
+import { Separator } from '@/components/ui/separator'
+import { cn } from '@/lib/utils'
+
+const props = withDefaults(defineProps<{
+  mode?: 'create' | 'change'
+  title?: string
+  description?: string
+  class?: HTMLAttributes['class']
+}>(), {
+  mode: 'change',
+})
+
+const emits = defineEmits<{
+  (e: 'submit', payload: { currentPassword?: string, newPassword: string }): void
+}>()
+
+const currentPassword = ref('')
+const newPassword = ref('')
+const confirmPassword = ref('')
+const submitted = ref(false)
+const successMessage = ref('')
+
+const resolvedTitle = computed(() =>
+  props.title ?? (props.mode === 'create' ? 'Create password' : 'Update password'),
+)
+
+const resolvedDescription = computed(() =>
+  props.description ?? (
+    props.mode === 'create'
+      ? 'Set a strong password to protect your account.'
+      : 'Choose a new password that meets all security requirements.'
+  ),
+)
+
+const strength = computed(() =>
+  evaluatePasswordStrength(newPassword.value, DEFAULT_PASSWORD_REQUIREMENTS),
+)
+
+const currentError = computed(() => {
+  if (!submitted.value || props.mode !== 'change')
+    return ''
+  return currentPassword.value.trim() ? '' : 'Please enter your current password.'
+})
+
+const newPasswordError = computed(() => {
+  if (!submitted.value)
+    return ''
+  if (!newPassword.value)
+    return 'Please enter a new password.'
+  if (strength.value.score < 3)
+    return 'Please choose a stronger password (Good or Strong).'
+  return ''
+})
+
+const confirmError = computed(() => {
+  if (!submitted.value)
+    return ''
+  if (!confirmPassword.value)
+    return 'Please confirm your new password.'
+  if (confirmPassword.value !== newPassword.value)
+    return 'Passwords do not match.'
+  return ''
+})
+
+function handleSubmit() {
+  submitted.value = true
+  successMessage.value = ''
+
+  if (currentError.value || newPasswordError.value || confirmError.value)
+    return
+
+  emits('submit', {
+    ...(props.mode === 'change' ? { currentPassword: currentPassword.value } : {}),
+    newPassword: newPassword.value,
+  })
+
+  successMessage.value = props.mode === 'create'
+    ? 'Your password has been created.'
+    : 'Your password has been updated.'
+}
+
+function handleReset() {
+  currentPassword.value = ''
+  newPassword.value = ''
+  confirmPassword.value = ''
+  submitted.value = false
+  successMessage.value = ''
+}
+
+function handleGenerated(value: string) {
+  confirmPassword.value = value
+  successMessage.value = ''
+}
+</script>
+
+<template>
+  <Card :class="cn('w-full max-w-4xl overflow-hidden', props.class)">
+    <form @submit.prevent="handleSubmit">
+      <CardHeader class="border-b">
+        <div class="flex items-start gap-3">
+          <div class="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted text-foreground">
+            <HugeiconsIcon :icon="LockPasswordIcon" :stroke-width="2" class="size-4" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <CardTitle>{{ resolvedTitle }}</CardTitle>
+            <CardDescription>{{ resolvedDescription }}</CardDescription>
+          </div>
+        </div>
+      </CardHeader>
+
+      <CardContent class="p-0">
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_280px]">
+          <div class="p-4 sm:p-6">
+            <FieldGroup>
+              <Field v-if="props.mode === 'change'" :data-invalid="!!currentError || undefined">
+                <FieldLabel for="password-form-current">Current password</FieldLabel>
+                <Password v-model="currentPassword" :invalid="!!currentError">
+                  <PasswordInput
+                    id="password-form-current"
+                    name="currentPassword"
+                    autocomplete="current-password"
+                    placeholder="Enter current password"
+                  />
+                </Password>
+                <FieldError v-if="currentError">{{ currentError }}</FieldError>
+              </Field>
+
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <Field :data-invalid="!!newPasswordError || undefined">
+                  <FieldLabel for="password-form-new">New password</FieldLabel>
+                  <Password v-model="newPassword" :invalid="!!newPasswordError">
+                    <PasswordInput
+                      id="password-form-new"
+                      name="newPassword"
+                      autocomplete="new-password"
+                      placeholder="Create a strong password"
+                    >
+                      <PasswordGenerate @generate="handleGenerated" />
+                      <PasswordCopy />
+                      <PasswordToggle />
+                    </PasswordInput>
+                    <PasswordStrength />
+                  </Password>
+                  <FieldDescription>
+                    Use the refresh icon to generate a 16-character password.
+                  </FieldDescription>
+                  <FieldError v-if="newPasswordError">{{ newPasswordError }}</FieldError>
+                </Field>
+
+                <Field :data-invalid="!!confirmError || undefined">
+                  <FieldLabel for="password-form-confirm">Confirm password</FieldLabel>
+                  <Password v-model="confirmPassword" :invalid="!!confirmError">
+                    <PasswordInput
+                      id="password-form-confirm"
+                      name="confirmPassword"
+                      autocomplete="new-password"
+                      placeholder="Re-enter new password"
+                    />
+                  </Password>
+                  <FieldDescription>
+                    Must match your new password exactly.
+                  </FieldDescription>
+                  <FieldError v-if="confirmError">{{ confirmError }}</FieldError>
+                </Field>
+              </div>
+            </FieldGroup>
+
+            <div
+              v-if="successMessage"
+              role="status"
+              class="mt-4 flex items-center gap-2 rounded-lg border bg-muted/50 px-3 py-2 text-sm text-foreground"
+            >
+              <HugeiconsIcon :icon="Tick02Icon" :stroke-width="2" class="size-4 shrink-0 text-password-strong" />
+              <span>{{ successMessage }}</span>
+            </div>
+          </div>
+
+          <Separator class="lg:hidden" />
+
+          <aside class="flex flex-col gap-4 bg-muted/30 p-4 sm:p-6 lg:border-l">
+            <div class="flex flex-col gap-1">
+              <h3 class="text-sm font-medium text-foreground">Security requirements</h3>
+              <p class="text-xs text-muted-foreground">
+                Your password is checked live as you type.
+              </p>
+            </div>
+            <Password v-model="newPassword">
+              <PasswordRequirements />
+            </Password>
+          </aside>
+        </div>
+      </CardContent>
+
+      <CardFooter class="flex flex-col-reverse gap-2 border-t sm:flex-row sm:justify-end">
+        <Button type="button" variant="outline" class="w-full sm:w-auto" @click="handleReset">
+          Reset
+        </Button>
+        <Button type="submit" class="w-full sm:w-auto">
+          {{ props.mode === 'create' ? 'Create password' : 'Save password' }}
+        </Button>
+      </CardFooter>
+    </form>
+  </Card>
+</template>
+```
+
+### registry/default/blocks/password-form/index.ts (`registry:component`)
+
+```ts
+export { default as PasswordForm } from './PasswordForm.vue'
+```

@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import {
-  CodeIcon,
+  ArrowUpRight01Icon,
   ComputerIcon,
   Copy01Icon,
   SmartPhone01Icon,
   Tablet01Icon,
   Tick02Icon,
-  ViewIcon,
 } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/vue'
 import { withBase } from 'vitepress'
@@ -14,7 +13,6 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { DEMO_REGISTRY } from './demos/registry'
 
 type ViewportMode = 'mobile' | 'tablet' | 'desktop'
-type TabMode = 'preview' | 'code'
 
 const props = withDefaults(defineProps<{
   demo: string
@@ -29,8 +27,8 @@ const viewports: { id: ViewportMode, label: string, width: string, badge: string
   { id: 'desktop', label: 'Desktop', width: '100%', badge: '100%', icon: ComputerIcon },
 ]
 
-const activeTab = ref<TabMode>('preview')
 const viewport = ref<ViewportMode>(props.defaultViewport)
+const expanded = ref(false)
 const iframeRef = ref<HTMLIFrameElement | null>(null)
 const copied = ref(false)
 const iframeHeight = ref<number>(DEMO_REGISTRY[props.demo]?.minHeight ?? 240)
@@ -101,7 +99,6 @@ async function copyCode() {
 
 function setViewport(next: ViewportMode) {
   viewport.value = next
-  activeTab.value = 'preview'
   setTimeout(requestIframeHeight, 240)
 }
 
@@ -127,43 +124,16 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="vp-raw my-6 overflow-hidden rounded-xl border bg-background text-foreground">
-    <!-- Toolbar -->
-    <div class="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/40 px-3 py-2">
-      <!-- Preview / Code switcher -->
-      <div class="inline-flex items-center gap-1 rounded-lg border bg-background p-0.5">
-        <button
-          type="button"
-          :class="[
-            'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
-            activeTab === 'preview'
-              ? 'bg-primary text-primary-foreground'
-              : 'text-muted-foreground hover:text-foreground',
-          ]"
-          @click="activeTab = 'preview'"
-        >
-          <HugeiconsIcon :icon="ViewIcon" :stroke-width="2" class="size-3.5" />
-          <span>Preview</span>
-        </button>
-        <button
-          type="button"
-          :class="[
-            'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
-            activeTab === 'code'
-              ? 'bg-primary text-primary-foreground'
-              : 'text-muted-foreground hover:text-foreground',
-          ]"
-          @click="activeTab = 'code'"
-        >
-          <HugeiconsIcon :icon="CodeIcon" :stroke-width="2" class="size-3.5" />
-          <span>Code</span>
-        </button>
+  <div class="vp-raw my-6 overflow-hidden rounded-xl border border-border bg-background text-foreground">
+    <!-- Top Viewport Toolbar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/30 px-3 py-2">
+      <div class="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+        <span class="truncate">{{ demoMeta?.title ?? 'Quick View' }}</span>
       </div>
 
-      <!-- 3-Device Viewport Switcher -->
       <div class="flex items-center gap-2">
         <div
-          class="inline-flex items-center gap-1 rounded-lg border bg-background p-0.5"
+          class="inline-flex items-center gap-1 rounded-lg border border-border bg-background p-0.5"
           role="group"
           aria-label="Preview viewport size"
         >
@@ -187,7 +157,7 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <span class="hidden rounded-md border bg-background px-2 py-1 font-mono text-[11px] text-muted-foreground md:inline-block">
+        <span class="hidden rounded-md border border-border bg-background px-2 py-1 font-mono text-[11px] text-muted-foreground md:inline-block">
           {{ activeViewport.badge }}
         </span>
 
@@ -195,20 +165,18 @@ onBeforeUnmount(() => {
           :href="previewUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          class="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground no-underline transition-colors hover:bg-accent hover:text-foreground"
         >
-          Open
+          <span>Open</span>
+          <HugeiconsIcon :icon="ArrowUpRight01Icon" :stroke-width="2" class="size-3" />
         </a>
       </div>
     </div>
 
-    <!-- Preview Panel -->
-    <div
-      v-show="activeTab === 'preview'"
-      class="preview-canvas-grid flex w-full justify-center overflow-x-auto p-3 sm:p-5"
-    >
+    <!-- Quick View Canvas (Isolated Iframe) -->
+    <div class="preview-canvas-grid flex w-full justify-center overflow-x-auto p-3 sm:p-6">
       <div
-        class="max-w-full overflow-hidden rounded-lg border bg-background shadow-xs transition-[width] duration-200"
+        class="max-w-full overflow-hidden rounded-lg border border-border bg-background shadow-xs transition-[width] duration-200"
         :style="{ width: activeViewport.width }"
       >
         <iframe
@@ -222,17 +190,53 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- Code Panel -->
-    <div v-if="activeTab === 'code'" class="relative bg-muted/20">
-      <button
-        type="button"
-        class="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-md border bg-background px-2.5 py-1 text-xs font-medium text-foreground shadow-xs transition-colors hover:bg-accent"
-        @click="copyCode"
+    <!-- Attached Collapsible Source Code Drawer -->
+    <div class="relative border-t border-border bg-muted/20">
+      <div
+        v-if="expanded"
+        class="sticky top-0 z-20 flex items-center justify-end gap-2 border-b border-border bg-background/95 px-3 py-2 backdrop-blur"
       >
-        <HugeiconsIcon :icon="copied ? Tick02Icon : Copy01Icon" :stroke-width="2" class="size-3.5" />
-        <span>{{ copied ? 'Copied' : 'Copy' }}</span>
-      </button>
-      <pre class="m-0 overflow-x-auto p-4 pr-20 font-mono text-xs leading-6 text-foreground"><code>{{ demoMeta?.rawCode ?? '// Demo not found' }}</code></pre>
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-accent"
+          @click="copyCode"
+        >
+          <HugeiconsIcon :icon="copied ? Tick02Icon : Copy01Icon" :stroke-width="2" class="size-3.5" />
+          <span>{{ copied ? 'Copied' : 'Copy' }}</span>
+        </button>
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center rounded-md border border-border bg-muted/50 px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-accent"
+          @click="expanded = false"
+        >
+          Collapse
+        </button>
+      </div>
+
+      <div
+        :class="[
+          'preview-code-slot relative isolate',
+          expanded ? 'max-h-[520px] overflow-auto' : 'max-h-28 overflow-hidden',
+        ]"
+      >
+        <slot name="code">
+          <pre class="m-0 overflow-x-auto p-4 font-mono text-xs leading-6 text-foreground"><code>{{ demoMeta?.rawCode ?? '// Demo not found' }}</code></pre>
+        </slot>
+      </div>
+
+      <!-- Collapsed Fade + View Code Button -->
+      <div
+        v-if="!expanded"
+        class="absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-t from-background via-background/75 to-transparent"
+      >
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-background/95 px-3.5 py-1.5 text-xs font-medium text-foreground shadow-sm backdrop-blur transition-colors hover:bg-accent"
+          @click="expanded = true"
+        >
+          View Code
+        </button>
+      </div>
     </div>
   </div>
 </template>
