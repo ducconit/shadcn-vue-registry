@@ -13,6 +13,7 @@
 
 - [Password](https://ducconit.github.io/shadcn-vue-registry/components/password.html): `password` (`registry:ui`). Composable password input with visibility toggle, strength meter, requirements checklist, copy action, and secure password generator. Defaults to HugeIcons. Categories: forms, authentication, password. JSON: https://ducconit.github.io/shadcn-vue-registry/r/password.json | CLI: `pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/password`
 - [Password Form](https://ducconit.github.io/shadcn-vue-registry/components/password-form.html): `password-form` (`registry:block`). Responsive create/change password form block with strength meter, live requirements checklist, secure generator, and confirmation validation. Categories: authentication, forms, password. JSON: https://ducconit.github.io/shadcn-vue-registry/r/password-form.json | CLI: `pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/password-form`
+- [Login 01](https://ducconit.github.io/shadcn-vue-registry/components/login-01.html): `login-01` (`registry:block`). Split-screen authentication login card with brand showcase panel, email/password validation, visibility toggle, and Google/Apple OAuth actions. Categories: authentication, login, forms. JSON: https://ducconit.github.io/shadcn-vue-registry/r/login-01.json | CLI: `pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/login-01`
 
 ## Registry Endpoints & Schemas
 

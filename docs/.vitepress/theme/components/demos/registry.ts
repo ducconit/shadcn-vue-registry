@@ -1,4 +1,6 @@
 import type { Component } from 'vue'
+import Login01BlockDemo from './Login01BlockDemo.vue'
+import Login01BlockRaw from './Login01BlockDemo.vue?raw'
 import PasswordBasicDemo from './PasswordBasicDemo.vue'
 import PasswordBasicRaw from './PasswordBasicDemo.vue?raw'
 import PasswordFormBlockDemo from './PasswordFormBlockDemo.vue'
@@ -39,5 +41,11 @@ export const DEMO_REGISTRY: Record<string, DemoEntry> = {
     component: PasswordFormBlockDemo,
     rawCode: PasswordFormBlockRaw,
     minHeight: 460,
+  },
+  'login-01': {
+    title: 'Login 01 — Split-Screen Authentication',
+    component: Login01BlockDemo,
+    rawCode: Login01BlockRaw,
+    minHeight: 620,
   },
 }

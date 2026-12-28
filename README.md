@@ -51,6 +51,7 @@ See the live catalog on the [Components Directory](https://ducconit.github.io/sh
 | --- | --- | --- |
 | `password` | `registry:ui` | Composable password input (`Password`, `PasswordInput`, `PasswordToggle`, `PasswordCopy`, `PasswordGenerate`, `PasswordStrength`, `PasswordRequirements`). |
 | `password-form` | `registry:block` | Responsive create/change password form block with live validation and requirements sidebar. |
+| `login-01` | `registry:block` | Split-screen authentication login card with brand showcase panel, validation, visibility toggle, and Google/Apple OAuth actions. |
 
 ## Icons
 

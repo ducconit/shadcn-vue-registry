@@ -1,3 +1,5 @@
+import Login01IndexRaw from '../../../../../registry/default/blocks/login-01/index.ts?raw'
+import Login01FormRaw from '../../../../../registry/default/blocks/login-01/LoginForm.vue?raw'
 import PasswordFormIndexRaw from '../../../../../registry/default/blocks/password-form/index.ts?raw'
 import PasswordFormRaw from '../../../../../registry/default/blocks/password-form/PasswordForm.vue?raw'
 import PasswordContextRaw from '../../../../../registry/default/ui/password/context.ts?raw'
@@ -28,6 +30,58 @@ export interface BlockRegistryEntry {
 }
 
 export const BLOCKS_LIST: BlockRegistryEntry[] = [
+  {
+    name: 'login-01',
+    title: 'Login 01',
+    description: 'Split-screen login card with brand showcase panel, password toggle and Google/Apple OAuth',
+    demo: 'login-01',
+    categories: ['authentication', 'login', 'forms'],
+    minHeight: 620,
+    files: [
+      {
+        folder: 'components/blocks/login-01',
+        name: 'LoginForm.vue',
+        path: 'components/blocks/login-01/LoginForm.vue',
+        content: Login01FormRaw,
+      },
+      {
+        folder: 'components/blocks/login-01',
+        name: 'index.ts',
+        path: 'components/blocks/login-01/index.ts',
+        content: Login01IndexRaw,
+      },
+      {
+        folder: 'components/ui/password',
+        name: 'Password.vue',
+        path: 'components/ui/password/Password.vue',
+        content: PasswordRaw,
+      },
+      {
+        folder: 'components/ui/password',
+        name: 'PasswordInput.vue',
+        path: 'components/ui/password/PasswordInput.vue',
+        content: PasswordInputRaw,
+      },
+      {
+        folder: 'components/ui/password',
+        name: 'PasswordToggle.vue',
+        path: 'components/ui/password/PasswordToggle.vue',
+        content: PasswordToggleRaw,
+      },
+      {
+        folder: 'components/ui/password',
+        name: 'context.ts',
+        path: 'components/ui/password/context.ts',
+        content: PasswordContextRaw,
+      },
+      {
+        folder: 'components/ui/password',
+        name: 'index.ts',
+        path: 'components/ui/password/index.ts',
+        content: PasswordIndexRaw,
+      },
+    ],
+  },
   {
     name: 'password-form',
     title: 'Password Form',

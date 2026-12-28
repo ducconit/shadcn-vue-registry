@@ -97,6 +97,7 @@ export default defineConfig({
         items: [
           { text: 'Overview', link: '/components/' },
           { text: 'Blocks Showcase', link: '/blocks/' },
+          { text: 'Login 01', link: '/components/login-01' },
           { text: 'Password', link: '/components/password' },
           { text: 'Password Form', link: '/components/password-form' },
         ],

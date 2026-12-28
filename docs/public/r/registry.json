@@ -113,6 +113,39 @@
         "password"
       ],
       "docs": "Icons default to HugeIcons (@hugeicons/vue + @hugeicons/core-free-icons). Ensure password.json is installed via the registry URL or ducconit/shadcn-vue-registry/password."
+    },
+    {
+      "name": "login-01",
+      "type": "registry:block",
+      "title": "Login 01",
+      "description": "Split-screen authentication login card with brand showcase panel, email/password validation, visibility toggle, and Google/Apple OAuth actions.",
+      "dependencies": [
+        "@hugeicons/vue",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "field",
+        "separator",
+        "https://ducconit.github.io/shadcn-vue-registry/r/password.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/login-01/LoginForm.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/login-01/index.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "authentication",
+        "login",
+        "forms"
+      ],
+      "docs": "Uses default shadcn-vue semantic colors and @/components/ui/password with HugeIcons defaults. Pass imageSrc to replace the default geometric showcase panel with your own cover image."
     }
   ]
 }

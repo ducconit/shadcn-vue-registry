@@ -32,6 +32,7 @@ const props = withDefaults(defineProps<{
 
 // Map registry item names to their docs route (defaults to /components/<name>)
 const ITEM_DOCS_ROUTES: Record<string, string> = {
+  'login-01': '/components/login-01',
   'password': '/components/password',
   'password-form': '/components/password-form',
 }
