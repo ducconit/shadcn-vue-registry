@@ -9,6 +9,16 @@ import Layout01NavProjectsRaw from '../../../../../registry/default/blocks/layou
 import Layout01NavUserRaw from '../../../../../registry/default/blocks/layout-01/NavUser.vue?raw'
 import Layout01NotificationsRaw from '../../../../../registry/default/blocks/layout-01/NotificationsPopover.vue?raw'
 import Layout01TypesRaw from '../../../../../registry/default/blocks/layout-01/types.ts?raw'
+import Loading01IndexRaw from '../../../../../registry/default/blocks/loading-01/index.ts?raw'
+import Loading01Raw from '../../../../../registry/default/blocks/loading-01/LoadingBrand.vue?raw'
+import Loading02IndexRaw from '../../../../../registry/default/blocks/loading-02/index.ts?raw'
+import Loading02Raw from '../../../../../registry/default/blocks/loading-02/LoadingProgress.vue?raw'
+import Loading03IndexRaw from '../../../../../registry/default/blocks/loading-03/index.ts?raw'
+import Loading03Raw from '../../../../../registry/default/blocks/loading-03/LoadingMinimal.vue?raw'
+import Loading04IndexRaw from '../../../../../registry/default/blocks/loading-04/index.ts?raw'
+import Loading04Raw from '../../../../../registry/default/blocks/loading-04/LoadingSteps.vue?raw'
+import Loading05IndexRaw from '../../../../../registry/default/blocks/loading-05/index.ts?raw'
+import Loading05Raw from '../../../../../registry/default/blocks/loading-05/LoadingSkeleton.vue?raw'
 import Login01IndexRaw from '../../../../../registry/default/blocks/login-01/index.ts?raw'
 import Login01FormRaw from '../../../../../registry/default/blocks/login-01/LoginForm.vue?raw'
 import PasswordFormIndexRaw from '../../../../../registry/default/blocks/password-form/index.ts?raw'
@@ -188,6 +198,66 @@ export const BLOCKS_LIST: BlockRegistryEntry[] = [
         path: 'components/ui/password/index.ts',
         content: PasswordIndexRaw,
       },
+    ],
+  },
+  {
+    name: 'loading-01',
+    title: 'Loading 01 — Brand Pulse',
+    description: 'Centered brand splash screen with concentric pulsing rings and status message',
+    demo: 'loading-01',
+    categories: ['loading', 'feedback'],
+    minHeight: 540,
+    files: [
+      { folder: 'components/blocks/loading-01', name: 'LoadingBrand.vue', path: 'components/blocks/loading-01/LoadingBrand.vue', content: Loading01Raw },
+      { folder: 'components/blocks/loading-01', name: 'index.ts', path: 'components/blocks/loading-01/index.ts', content: Loading01IndexRaw },
+    ],
+  },
+  {
+    name: 'loading-02',
+    title: 'Loading 02 — Linear Progress',
+    description: 'Minimal boot screen with determinate percentage or indeterminate linear progress bar',
+    demo: 'loading-02',
+    categories: ['loading', 'feedback'],
+    minHeight: 540,
+    files: [
+      { folder: 'components/blocks/loading-02', name: 'LoadingProgress.vue', path: 'components/blocks/loading-02/LoadingProgress.vue', content: Loading02Raw },
+      { folder: 'components/blocks/loading-02', name: 'index.ts', path: 'components/blocks/loading-02/index.ts', content: Loading02IndexRaw },
+    ],
+  },
+  {
+    name: 'loading-03',
+    title: 'Loading 03 — Minimal Backdrop Overlay',
+    description: 'Translucent blur overlay with staggered dots or spinner variant for in-page transitions',
+    demo: 'loading-03',
+    categories: ['loading', 'feedback'],
+    minHeight: 540,
+    files: [
+      { folder: 'components/blocks/loading-03', name: 'LoadingMinimal.vue', path: 'components/blocks/loading-03/LoadingMinimal.vue', content: Loading03Raw },
+      { folder: 'components/blocks/loading-03', name: 'index.ts', path: 'components/blocks/loading-03/index.ts', content: Loading03IndexRaw },
+    ],
+  },
+  {
+    name: 'loading-04',
+    title: 'Loading 04 — Multi-Step Initialization',
+    description: 'Structured step-by-step boot checklist with live status icons, counter and retry action',
+    demo: 'loading-04',
+    categories: ['loading', 'feedback'],
+    minHeight: 540,
+    files: [
+      { folder: 'components/blocks/loading-04', name: 'LoadingSteps.vue', path: 'components/blocks/loading-04/LoadingSteps.vue', content: Loading04Raw },
+      { folder: 'components/blocks/loading-04', name: 'index.ts', path: 'components/blocks/loading-04/index.ts', content: Loading04IndexRaw },
+    ],
+  },
+  {
+    name: 'loading-05',
+    title: 'Loading 05 — App Shell Skeleton',
+    description: 'Full-screen sidebar, header and dashboard skeleton matching layout-01 for zero-CLS loading',
+    demo: 'loading-05',
+    categories: ['loading', 'feedback'],
+    minHeight: 600,
+    files: [
+      { folder: 'components/blocks/loading-05', name: 'LoadingSkeleton.vue', path: 'components/blocks/loading-05/LoadingSkeleton.vue', content: Loading05Raw },
+      { folder: 'components/blocks/loading-05', name: 'index.ts', path: 'components/blocks/loading-05/index.ts', content: Loading05IndexRaw },
     ],
   },
 ]

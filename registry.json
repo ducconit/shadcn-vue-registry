@@ -187,6 +187,99 @@
         "dashboard"
       ],
       "docs": "Icons default to HugeIcons (@hugeicons/vue + @hugeicons/core-free-icons). Pass brand, navMain, projects, notifications, user, and breadcrumbs props to customize, or use the default slot for your page content."
+    },
+    {
+      "name": "loading-01",
+      "type": "registry:block",
+      "title": "Loading 01 — Brand Pulse",
+      "description": "Centered full-screen brand splash loader with dual concentric pulsing rings, subtle grid backdrop, and spinning status line.",
+      "dependencies": [
+        "@hugeicons/vue",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/default/blocks/loading-01/LoadingBrand.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/loading-01/index.ts", "type": "registry:component" }
+      ],
+      "categories": [
+        "loading",
+        "feedback"
+      ]
+    },
+    {
+      "name": "loading-02",
+      "type": "registry:block",
+      "title": "Loading 02 — Linear Progress",
+      "description": "Clean full-screen linear progress loader supporting determinate percentage (tabular-nums) or indeterminate animated bar.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/default/blocks/loading-02/LoadingProgress.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/loading-02/index.ts", "type": "registry:component" }
+      ],
+      "categories": [
+        "loading",
+        "feedback"
+      ]
+    },
+    {
+      "name": "loading-03",
+      "type": "registry:block",
+      "title": "Loading 03 — Minimal Backdrop Overlay",
+      "description": "Translucent glass-blur overlay loader with staggered bouncing dots or spinner variant for blocking transitions.",
+      "dependencies": [
+        "@hugeicons/vue",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/default/blocks/loading-03/LoadingMinimal.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/loading-03/index.ts", "type": "registry:component" }
+      ],
+      "categories": [
+        "loading",
+        "feedback"
+      ]
+    },
+    {
+      "name": "loading-04",
+      "type": "registry:block",
+      "title": "Loading 04 — Multi-Step Initialization",
+      "description": "Full-screen initialization checklist card displaying sequential pending/active/done/error steps, progress bar, counter, and retry event.",
+      "dependencies": [
+        "@hugeicons/vue",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        { "path": "registry/default/blocks/loading-04/LoadingSteps.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/loading-04/index.ts", "type": "registry:component" }
+      ],
+      "categories": [
+        "loading",
+        "feedback"
+      ]
+    },
+    {
+      "name": "loading-05",
+      "type": "registry:block",
+      "title": "Loading 05 — App Shell Skeleton",
+      "description": "Full-screen dashboard skeleton matching layout-01 (sidebar, sticky header, KPI cards, and table panel) for zero-CLS transitions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "skeleton"
+      ],
+      "files": [
+        { "path": "registry/default/blocks/loading-05/LoadingSkeleton.vue", "type": "registry:component" },
+        { "path": "registry/default/blocks/loading-05/index.ts", "type": "registry:component" }
+      ],
+      "categories": [
+        "loading",
+        "feedback"
+      ]
     }
   ]
 }

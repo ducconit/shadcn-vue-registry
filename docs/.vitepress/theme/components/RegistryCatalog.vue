@@ -36,6 +36,11 @@ const ITEM_DOCS_ROUTES: Record<string, string> = {
   'login-01': '/components/login-01',
   'password': '/components/password',
   'password-form': '/components/password-form',
+  'loading-01': '/components/screen-loading',
+  'loading-02': '/components/screen-loading',
+  'loading-03': '/components/screen-loading',
+  'loading-04': '/components/screen-loading',
+  'loading-05': '/components/screen-loading',
 }
 
 const allItems = computed<RegistryItemEntry[]>(() =>

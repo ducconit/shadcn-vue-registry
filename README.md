@@ -53,6 +53,7 @@ See the live catalog on the [Components Directory](https://ducconit.github.io/sh
 | `password-form` | `registry:block` | Responsive create/change password form block with live validation and requirements sidebar. |
 | `login-01` | `registry:block` | Split-screen authentication login card with brand showcase panel, validation, visibility toggle, and Google/Apple OAuth actions. |
 | `layout-01` | `registry:block` | Collapsible sidebar app shell with logo header, global search (`⌘K`), fullscreen toggle, notifications popover, and right-aligned user menu. |
+| `loading-01`..`loading-05` | `registry:block` | Five full-screen loading blocks: brand pulse, linear progress, minimal blur overlay, multi-step checklist, and app shell skeleton. |
 
 ## Icons
 

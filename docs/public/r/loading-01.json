@@ -1,0 +1,28 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "loading-01",
+  "title": "Loading 01 — Brand Pulse",
+  "description": "Centered full-screen brand splash loader with dual concentric pulsing rings, subtle grid backdrop, and spinning status line.",
+  "dependencies": [
+    "@hugeicons/vue",
+    "@hugeicons/core-free-icons"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/blocks/loading-01/LoadingBrand.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from 'vue'\nimport { Loading03Icon } from '@hugeicons/core-free-icons'\nimport { HugeiconsIcon } from '@hugeicons/vue'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<{\n  brandName?: string\n  message?: string\n  fullscreen?: boolean\n  class?: HTMLAttributes['class']\n}>(), {\n  brandName: 'Acme Inc.',\n  message: 'Preparing your workspace...',\n  fullscreen: true,\n})\n</script>\n\n<template>\n  <div\n    data-slot=\"loading-brand\"\n    role=\"status\"\n    aria-live=\"polite\"\n    aria-busy=\"true\"\n    :class=\"cn(\n      'relative flex flex-col items-center justify-center overflow-hidden bg-background px-6 text-foreground',\n      props.fullscreen ? 'fixed inset-0 z-50 min-h-svh w-full' : 'min-h-[540px] w-full',\n      props.class,\n    )\"\n  >\n    <!-- Subtle architectural grid backdrop -->\n    <div\n      class=\"pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_40%,transparent_100%)]\"\n      style=\"background-image: linear-gradient(to right, color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px); background-size: 40px 40px;\"\n      aria-hidden=\"true\"\n    />\n\n    <div class=\"relative flex flex-col items-center gap-6\">\n      <!-- Brand emblem with dual concentric pulse rings -->\n      <div class=\"relative flex size-24 items-center justify-center\">\n        <span\n          class=\"absolute inset-0 rounded-3xl border border-foreground/15 animate-ping motion-reduce:animate-none\"\n          style=\"animation-duration: 2.2s;\"\n          aria-hidden=\"true\"\n        />\n        <span\n          class=\"absolute inset-2 rounded-2xl bg-muted/70 animate-pulse motion-reduce:animate-none\"\n          aria-hidden=\"true\"\n        />\n        <div class=\"relative flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm\">\n          <slot name=\"logo\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" class=\"size-7\" aria-hidden=\"true\">\n              <line x1=\"16.2\" y1=\"6.8\" x2=\"7.8\" y2=\"17.2\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" />\n              <line x1=\"17.4\" y1=\"12.4\" x2=\"13.2\" y2=\"17.6\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" opacity=\"0.55\" />\n              <line x1=\"6.5\" y1=\"8.6\" x2=\"10\" y2=\"8.6\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" />\n            </svg>\n          </slot>\n        </div>\n      </div>\n\n      <div class=\"flex flex-col items-center gap-2 text-center\">\n        <p class=\"m-0 text-base font-semibold tracking-tight text-foreground\">\n          {{ props.brandName }}\n        </p>\n        <div class=\"flex items-center gap-2 text-xs text-muted-foreground\">\n          <HugeiconsIcon\n            :icon=\"Loading03Icon\"\n            :stroke-width=\"2\"\n            class=\"size-3.5 animate-spin motion-reduce:animate-none\"\n          />\n          <span>{{ props.message }}</span>\n        </div>\n      </div>\n\n      <slot />\n    </div>\n  </div>\n</template>\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/default/blocks/loading-01/index.ts",
+      "content": "export { default as LoadingBrand } from './LoadingBrand.vue'\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "loading",
+    "feedback"
+  ],
+  "type": "registry:block"
+}

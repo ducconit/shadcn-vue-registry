@@ -13,6 +13,11 @@ const DOC_ROUTE_MAP = {
   'login-01': '/components/login-01.html',
   'password': '/components/password.html',
   'password-form': '/components/password-form.html',
+  'loading-01': '/components/screen-loading.html',
+  'loading-02': '/components/screen-loading.html',
+  'loading-03': '/components/screen-loading.html',
+  'loading-04': '/components/screen-loading.html',
+  'loading-05': '/components/screen-loading.html',
 }
 
 function stripFrontmatter(md) {
@@ -94,6 +99,10 @@ const fullSections = [
   '---',
   '',
   readDoc('docs/components/layout-01.md'),
+  '',
+  '---',
+  '',
+  readDoc('docs/components/screen-loading.md'),
   '',
   '---',
   '',

@@ -542,6 +542,80 @@ import { AppLayout } from '@/components/blocks/layout-01'
 
 ---
 
+<ComponentHeader
+  title="Screen Loading"
+  description="Five production-ready full-screen loading blocks built with default shadcn-vue semantic tokens, HugeIcons, tabular numerals, and prefers-reduced-motion support."
+  registry-item="loading-01"
+  type="block"
+/>
+
+## 01 — Brand Pulse (`loading-01`)
+
+Centered logo splash screen with dual concentric pulsing rings, subtle grid backdrop, and spinning status line.
+
+<BlockViewer block="loading-01" />
+
+<InstallTabs
+  item="loading-01"
+  :dependencies="['@hugeicons/vue', '@hugeicons/core-free-icons']"
+/>
+
+## 02 — Linear Progress (`loading-02`)
+
+Clean editorial boot screen supporting determinate percentage (`0–100` with `tabular-nums`) or indeterminate sliding bar when `progress` is omitted.
+
+<BlockViewer block="loading-02" />
+
+<InstallTabs item="loading-02" />
+
+## 03 — Minimal Backdrop Overlay (`loading-03`)
+
+Translucent backdrop-blur overlay with staggered bouncing dots or a spinner variant (`variant="dots" | "spinner"`).
+
+<BlockViewer block="loading-03" />
+
+<InstallTabs
+  item="loading-03"
+  :dependencies="['@hugeicons/vue', '@hugeicons/core-free-icons']"
+/>
+
+## 04 — Multi-Step Initialization (`loading-04`)
+
+Structured initialization checklist card displaying `pending`, `active`, `done`, and `error` states with live progress counter and retry button on failure.
+
+<BlockViewer block="loading-04" />
+
+<InstallTabs
+  item="loading-04"
+  :dependencies="['@hugeicons/vue', '@hugeicons/core-free-icons']"
+  :registry-dependencies="['button']"
+/>
+
+## 05 — App Shell Skeleton (`loading-05`)
+
+Full-bleed dashboard skeleton matching `layout-01` (collapsible sidebar area, sticky header, 3 KPI cards, and table card) for zero-CLS page transitions.
+
+<BlockViewer block="loading-05" />
+
+<InstallTabs
+  item="loading-05"
+  :registry-dependencies="['skeleton']"
+/>
+
+## API Reference
+
+All five components accept `fullscreen?: boolean` (defaults to `true` using `fixed inset-0 z-50`; set `:fullscreen="false"` for embedded containers) and `class?: HTMLAttributes['class']`.
+
+| Block | Component | Key Props | Slots / Events |
+| --- | --- | --- | --- |
+| `loading-01` | `LoadingBrand` | `brandName`, `message`, `fullscreen` | `#logo`, `#default` |
+| `loading-02` | `LoadingProgress` | `title`, `message`, `progress?`, `fullscreen` | `#logo` |
+| `loading-03` | `LoadingMinimal` | `label`, `description?`, `variant` (`'dots' \| 'spinner'`), `blur`, `fullscreen` | — |
+| `loading-04` | `LoadingSteps` | `title`, `description`, `steps: LoadingStep[]`, `fullscreen` | `@retry` |
+| `loading-05` | `LoadingSkeleton` | `showSidebar`, `fullscreen` | — |
+
+---
+
 ## registry.json
 
 ```json
@@ -767,6 +841,129 @@ import { AppLayout } from '@/components/blocks/layout-01'
         "dashboard"
       ],
       "docs": "Icons default to HugeIcons (@hugeicons/vue + @hugeicons/core-free-icons). Pass brand, navMain, projects, notifications, user, and breadcrumbs props to customize, or use the default slot for your page content."
+    },
+    {
+      "name": "loading-01",
+      "type": "registry:block",
+      "title": "Loading 01 — Brand Pulse",
+      "description": "Centered full-screen brand splash loader with dual concentric pulsing rings, subtle grid backdrop, and spinning status line.",
+      "dependencies": [
+        "@hugeicons/vue",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/default/blocks/loading-01/LoadingBrand.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/loading-01/index.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "loading",
+        "feedback"
+      ]
+    },
+    {
+      "name": "loading-02",
+      "type": "registry:block",
+      "title": "Loading 02 — Linear Progress",
+      "description": "Clean full-screen linear progress loader supporting determinate percentage (tabular-nums) or indeterminate animated bar.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/default/blocks/loading-02/LoadingProgress.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/loading-02/index.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "loading",
+        "feedback"
+      ]
+    },
+    {
+      "name": "loading-03",
+      "type": "registry:block",
+      "title": "Loading 03 — Minimal Backdrop Overlay",
+      "description": "Translucent glass-blur overlay loader with staggered bouncing dots or spinner variant for blocking transitions.",
+      "dependencies": [
+        "@hugeicons/vue",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/default/blocks/loading-03/LoadingMinimal.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/loading-03/index.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "loading",
+        "feedback"
+      ]
+    },
+    {
+      "name": "loading-04",
+      "type": "registry:block",
+      "title": "Loading 04 — Multi-Step Initialization",
+      "description": "Full-screen initialization checklist card displaying sequential pending/active/done/error steps, progress bar, counter, and retry event.",
+      "dependencies": [
+        "@hugeicons/vue",
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/loading-04/LoadingSteps.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/loading-04/index.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "loading",
+        "feedback"
+      ]
+    },
+    {
+      "name": "loading-05",
+      "type": "registry:block",
+      "title": "Loading 05 — App Shell Skeleton",
+      "description": "Full-screen dashboard skeleton matching layout-01 (sidebar, sticky header, KPI cards, and table panel) for zero-CLS transitions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/default/blocks/loading-05/LoadingSkeleton.vue",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/blocks/loading-05/index.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "loading",
+        "feedback"
+      ]
     }
   ]
 }
@@ -3187,4 +3384,614 @@ export type {
   LayoutProjectItem,
   LayoutUser,
 } from './types'
+```
+
+---
+
+## Item: loading-01 (registry:block)
+
+Centered full-screen brand splash loader with dual concentric pulsing rings, subtle grid backdrop, and spinning status line.
+
+- Hosted JSON: https://ducconit.github.io/shadcn-vue-registry/r/loading-01.json
+- Install (GitHub): `pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/loading-01`
+- Install (URL): `pnpm dlx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/loading-01.json`
+- Install (Namespace): `pnpm dlx shadcn-vue@latest add @ducconit/loading-01`
+
+Dependencies: `@hugeicons/vue`, `@hugeicons/core-free-icons`
+
+### registry/default/blocks/loading-01/LoadingBrand.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { Loading03Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import { cn } from '@/lib/utils'
+
+const props = withDefaults(defineProps<{
+  brandName?: string
+  message?: string
+  fullscreen?: boolean
+  class?: HTMLAttributes['class']
+}>(), {
+  brandName: 'Acme Inc.',
+  message: 'Preparing your workspace...',
+  fullscreen: true,
+})
+</script>
+
+<template>
+  <div
+    data-slot="loading-brand"
+    role="status"
+    aria-live="polite"
+    aria-busy="true"
+    :class="cn(
+      'relative flex flex-col items-center justify-center overflow-hidden bg-background px-6 text-foreground',
+      props.fullscreen ? 'fixed inset-0 z-50 min-h-svh w-full' : 'min-h-[540px] w-full',
+      props.class,
+    )"
+  >
+    <!-- Subtle architectural grid backdrop -->
+    <div
+      class="pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_40%,transparent_100%)]"
+      style="background-image: linear-gradient(to right, color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px); background-size: 40px 40px;"
+      aria-hidden="true"
+    />
+
+    <div class="relative flex flex-col items-center gap-6">
+      <!-- Brand emblem with dual concentric pulse rings -->
+      <div class="relative flex size-24 items-center justify-center">
+        <span
+          class="absolute inset-0 rounded-3xl border border-foreground/15 animate-ping motion-reduce:animate-none"
+          style="animation-duration: 2.2s;"
+          aria-hidden="true"
+        />
+        <span
+          class="absolute inset-2 rounded-2xl bg-muted/70 animate-pulse motion-reduce:animate-none"
+          aria-hidden="true"
+        />
+        <div class="relative flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm">
+          <slot name="logo">
+            <svg viewBox="0 0 24 24" fill="none" class="size-7" aria-hidden="true">
+              <line x1="16.2" y1="6.8" x2="7.8" y2="17.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="17.4" y1="12.4" x2="13.2" y2="17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity="0.55" />
+              <line x1="6.5" y1="8.6" x2="10" y2="8.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+            </svg>
+          </slot>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center gap-2 text-center">
+        <p class="m-0 text-base font-semibold tracking-tight text-foreground">
+          {{ props.brandName }}
+        </p>
+        <div class="flex items-center gap-2 text-xs text-muted-foreground">
+          <HugeiconsIcon
+            :icon="Loading03Icon"
+            :stroke-width="2"
+            class="size-3.5 animate-spin motion-reduce:animate-none"
+          />
+          <span>{{ props.message }}</span>
+        </div>
+      </div>
+
+      <slot />
+    </div>
+  </div>
+</template>
+```
+
+### registry/default/blocks/loading-01/index.ts (`registry:component`)
+
+```ts
+export { default as LoadingBrand } from './LoadingBrand.vue'
+```
+
+---
+
+## Item: loading-02 (registry:block)
+
+Clean full-screen linear progress loader supporting determinate percentage (tabular-nums) or indeterminate animated bar.
+
+- Hosted JSON: https://ducconit.github.io/shadcn-vue-registry/r/loading-02.json
+- Install (GitHub): `pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/loading-02`
+- Install (URL): `pnpm dlx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/loading-02.json`
+- Install (Namespace): `pnpm dlx shadcn-vue@latest add @ducconit/loading-02`
+
+### registry/default/blocks/loading-02/LoadingProgress.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { computed } from 'vue'
+import { cn } from '@/lib/utils'
+
+const props = withDefaults(defineProps<{
+  title?: string
+  message?: string
+  progress?: number
+  fullscreen?: boolean
+  class?: HTMLAttributes['class']
+}>(), {
+  title: 'Loading workspace',
+  message: 'Fetching modules and settings...',
+  progress: undefined,
+  fullscreen: true,
+})
+
+const isDeterminate = computed(() => typeof props.progress === 'number' && Number.isFinite(props.progress))
+
+const clampedProgress = computed(() => {
+  if (!isDeterminate.value)
+    return 0
+  return Math.max(0, Math.min(100, Math.round(props.progress!)))
+})
+</script>
+
+<template>
+  <div
+    data-slot="loading-progress"
+    role="status"
+    aria-live="polite"
+    aria-busy="true"
+    :class="cn(
+      'flex flex-col items-center justify-center bg-background px-6 text-foreground',
+      props.fullscreen ? 'fixed inset-0 z-50 min-h-svh w-full' : 'min-h-[540px] w-full',
+      props.class,
+    )"
+  >
+    <div class="flex w-full max-w-sm flex-col gap-5">
+      <div class="flex items-center gap-3">
+        <div class="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-xs">
+          <slot name="logo">
+            <svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true">
+              <line x1="16.2" y1="6.8" x2="7.8" y2="17.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="17.4" y1="12.4" x2="13.2" y2="17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity="0.55" />
+              <line x1="6.5" y1="8.6" x2="10" y2="8.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+            </svg>
+          </slot>
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+          <p class="m-0 truncate text-sm font-semibold tracking-tight text-foreground">
+            {{ props.title }}
+          </p>
+          <p class="m-0 truncate text-xs text-muted-foreground">
+            {{ props.message }}
+          </p>
+        </div>
+        <span
+          v-if="isDeterminate"
+          class="shrink-0 font-mono text-xs font-medium tabular-nums text-foreground"
+        >
+          {{ clampedProgress }}%
+        </span>
+      </div>
+
+      <div
+        role="progressbar"
+        :aria-valuenow="isDeterminate ? clampedProgress : undefined"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        :aria-label="props.title"
+        class="relative h-1.5 w-full overflow-hidden rounded-full bg-muted"
+      >
+        <div
+          v-if="isDeterminate"
+          class="h-full rounded-full bg-primary transition-[width] duration-200 ease-out"
+          :style="{ width: `${clampedProgress}%` }"
+        />
+        <div
+          v-else
+          class="loading-indeterminate-bar absolute inset-y-0 w-1/3 rounded-full bg-primary motion-reduce:w-full motion-reduce:animate-pulse"
+        />
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+@keyframes loading-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+.loading-indeterminate-bar {
+  animation: loading-slide 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+</style>
+```
+
+### registry/default/blocks/loading-02/index.ts (`registry:component`)
+
+```ts
+export { default as LoadingProgress } from './LoadingProgress.vue'
+```
+
+---
+
+## Item: loading-03 (registry:block)
+
+Translucent glass-blur overlay loader with staggered bouncing dots or spinner variant for blocking transitions.
+
+- Hosted JSON: https://ducconit.github.io/shadcn-vue-registry/r/loading-03.json
+- Install (GitHub): `pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/loading-03`
+- Install (URL): `pnpm dlx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/loading-03.json`
+- Install (Namespace): `pnpm dlx shadcn-vue@latest add @ducconit/loading-03`
+
+Dependencies: `@hugeicons/vue`, `@hugeicons/core-free-icons`
+
+### registry/default/blocks/loading-03/LoadingMinimal.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { Loading02Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import { cn } from '@/lib/utils'
+
+const props = withDefaults(defineProps<{
+  label?: string
+  description?: string
+  variant?: 'dots' | 'spinner'
+  blur?: boolean
+  fullscreen?: boolean
+  class?: HTMLAttributes['class']
+}>(), {
+  label: 'Loading...',
+  variant: 'dots',
+  blur: true,
+  fullscreen: true,
+})
+</script>
+
+<template>
+  <div
+    data-slot="loading-minimal"
+    role="status"
+    aria-live="polite"
+    aria-busy="true"
+    :class="cn(
+      'flex flex-col items-center justify-center gap-3 px-6 text-foreground',
+      props.blur ? 'bg-background/80 backdrop-blur-sm' : 'bg-background/95',
+      props.fullscreen ? 'fixed inset-0 z-50 min-h-svh w-full' : 'min-h-[540px] w-full',
+      props.class,
+    )"
+  >
+    <div v-if="props.variant === 'spinner'" class="flex items-center justify-center">
+      <HugeiconsIcon
+        :icon="Loading02Icon"
+        :stroke-width="2"
+        class="size-7 animate-spin text-foreground motion-reduce:animate-none"
+      />
+    </div>
+    <div v-else class="flex items-center gap-1.5" aria-hidden="true">
+      <span class="size-2 rounded-full bg-foreground animate-bounce motion-reduce:animate-none" style="animation-delay: 0ms;" />
+      <span class="size-2 rounded-full bg-foreground animate-bounce motion-reduce:animate-none" style="animation-delay: 140ms;" />
+      <span class="size-2 rounded-full bg-foreground animate-bounce motion-reduce:animate-none" style="animation-delay: 280ms;" />
+    </div>
+
+    <div class="flex flex-col items-center gap-1 text-center">
+      <p class="m-0 text-sm font-medium text-foreground">
+        {{ props.label }}
+      </p>
+      <p v-if="props.description" class="m-0 text-xs text-muted-foreground">
+        {{ props.description }}
+      </p>
+    </div>
+  </div>
+</template>
+```
+
+### registry/default/blocks/loading-03/index.ts (`registry:component`)
+
+```ts
+export { default as LoadingMinimal } from './LoadingMinimal.vue'
+```
+
+---
+
+## Item: loading-04 (registry:block)
+
+Full-screen initialization checklist card displaying sequential pending/active/done/error steps, progress bar, counter, and retry event.
+
+- Hosted JSON: https://ducconit.github.io/shadcn-vue-registry/r/loading-04.json
+- Install (GitHub): `pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/loading-04`
+- Install (URL): `pnpm dlx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/loading-04.json`
+- Install (Namespace): `pnpm dlx shadcn-vue@latest add @ducconit/loading-04`
+
+Dependencies: `@hugeicons/vue`, `@hugeicons/core-free-icons`
+
+Registry dependencies: `button`
+
+### registry/default/blocks/loading-04/LoadingSteps.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { Cancel01Icon, Loading03Icon, Tick02Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/vue'
+import { computed } from 'vue'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+
+export type LoadingStepStatus = 'pending' | 'active' | 'done' | 'error'
+
+export interface LoadingStep {
+  id: string
+  label: string
+  detail?: string
+  status: LoadingStepStatus
+}
+
+const props = withDefaults(defineProps<{
+  title?: string
+  description?: string
+  steps: LoadingStep[]
+  fullscreen?: boolean
+  class?: HTMLAttributes['class']
+}>(), {
+  title: 'Initializing workspace',
+  description: 'Please wait while we prepare your environment.',
+  fullscreen: true,
+})
+
+const emits = defineEmits<{
+  (e: 'retry'): void
+}>()
+
+const doneCount = computed(() => props.steps.filter(s => s.status === 'done').length)
+const hasError = computed(() => props.steps.some(s => s.status === 'error'))
+const percentage = computed(() =>
+  props.steps.length ? Math.round((doneCount.value / props.steps.length) * 100) : 0,
+)
+</script>
+
+<template>
+  <div
+    data-slot="loading-steps"
+    role="status"
+    aria-live="polite"
+    :aria-busy="!hasError && doneCount < props.steps.length"
+    :class="cn(
+      'flex flex-col items-center justify-center bg-background px-4 py-8 text-foreground',
+      props.fullscreen ? 'fixed inset-0 z-50 min-h-svh w-full' : 'min-h-[540px] w-full',
+      props.class,
+    )"
+  >
+    <div class="flex w-full max-w-md flex-col gap-5 rounded-2xl border border-border bg-card p-6 shadow-sm">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex flex-col gap-1">
+          <h2 class="m-0 text-base font-semibold tracking-tight text-foreground">
+            {{ props.title }}
+          </h2>
+          <p class="m-0 text-xs leading-relaxed text-muted-foreground">
+            {{ props.description }}
+          </p>
+        </div>
+        <span class="shrink-0 rounded-md border border-border bg-muted/60 px-2 py-0.5 font-mono text-xs font-medium tabular-nums text-foreground">
+          {{ doneCount }}/{{ props.steps.length }}
+        </span>
+      </div>
+
+      <div
+        role="progressbar"
+        :aria-valuenow="percentage"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        :aria-label="props.title"
+        class="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+      >
+        <div
+          class="h-full rounded-full transition-[width] duration-300 ease-out"
+          :class="hasError ? 'bg-destructive' : 'bg-primary'"
+          :style="{ width: `${percentage}%` }"
+        />
+      </div>
+
+      <ul class="m-0 flex list-none flex-col gap-2.5 p-0">
+        <li
+          v-for="step in props.steps"
+          :key="step.id"
+          class="flex items-start gap-3 rounded-lg border border-transparent px-2 py-1.5 transition-colors"
+          :class="step.status === 'active' ? 'border-border bg-muted/40' : ''"
+        >
+          <span
+            class="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full"
+            :class="[
+              step.status === 'done' ? 'bg-primary text-primary-foreground' : '',
+              step.status === 'active' ? 'text-foreground' : '',
+              step.status === 'error' ? 'bg-destructive/15 text-destructive' : '',
+              step.status === 'pending' ? 'border border-border bg-background' : '',
+            ]"
+            aria-hidden="true"
+          >
+            <HugeiconsIcon
+              v-if="step.status === 'done'"
+              :icon="Tick02Icon"
+              :stroke-width="2.5"
+              class="size-3"
+            />
+            <HugeiconsIcon
+              v-else-if="step.status === 'active'"
+              :icon="Loading03Icon"
+              :stroke-width="2"
+              class="size-4 animate-spin motion-reduce:animate-none"
+            />
+            <HugeiconsIcon
+              v-else-if="step.status === 'error'"
+              :icon="Cancel01Icon"
+              :stroke-width="2.5"
+              class="size-3"
+            />
+          </span>
+
+          <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span
+              class="text-sm font-medium leading-tight"
+              :class="[
+                step.status === 'pending' ? 'text-muted-foreground' : 'text-foreground',
+                step.status === 'error' ? 'text-destructive' : '',
+              ]"
+            >
+              {{ step.label }}
+            </span>
+            <span v-if="step.detail" class="text-xs text-muted-foreground">
+              {{ step.detail }}
+            </span>
+          </div>
+        </li>
+      </ul>
+
+      <div v-if="hasError" class="flex justify-end border-t border-border pt-4">
+        <Button variant="outline" size="sm" @click="emits('retry')">
+          Retry
+        </Button>
+      </div>
+    </div>
+  </div>
+</template>
+```
+
+### registry/default/blocks/loading-04/index.ts (`registry:component`)
+
+```ts
+export type { LoadingStep, LoadingStepStatus } from './LoadingSteps.vue'
+export { default as LoadingSteps } from './LoadingSteps.vue'
+```
+
+---
+
+## Item: loading-05 (registry:block)
+
+Full-screen dashboard skeleton matching layout-01 (sidebar, sticky header, KPI cards, and table panel) for zero-CLS transitions.
+
+- Hosted JSON: https://ducconit.github.io/shadcn-vue-registry/r/loading-05.json
+- Install (GitHub): `pnpm dlx shadcn-vue@latest add ducconit/shadcn-vue-registry/loading-05`
+- Install (URL): `pnpm dlx shadcn-vue@latest add https://ducconit.github.io/shadcn-vue-registry/r/loading-05.json`
+- Install (Namespace): `pnpm dlx shadcn-vue@latest add @ducconit/loading-05`
+
+Registry dependencies: `skeleton`
+
+### registry/default/blocks/loading-05/LoadingSkeleton.vue (`registry:component`)
+
+```vue
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { Skeleton } from '@/components/ui/skeleton'
+import { cn } from '@/lib/utils'
+
+const props = withDefaults(defineProps<{
+  showSidebar?: boolean
+  fullscreen?: boolean
+  class?: HTMLAttributes['class']
+}>(), {
+  showSidebar: true,
+  fullscreen: true,
+})
+</script>
+
+<template>
+  <div
+    data-slot="loading-skeleton"
+    role="status"
+    aria-live="polite"
+    aria-busy="true"
+    aria-label="Loading application layout"
+    :class="cn(
+      'flex w-full overflow-hidden bg-background text-foreground',
+      props.fullscreen ? 'fixed inset-0 z-50 min-h-svh' : 'min-h-[600px]',
+      props.class,
+    )"
+  >
+    <!-- Sidebar skeleton -->
+    <aside
+      v-if="props.showSidebar"
+      class="hidden w-60 shrink-0 flex-col gap-6 border-r border-border bg-sidebar p-4 md:flex"
+    >
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 px-1">
+        <Skeleton class="size-8 rounded-lg" />
+        <div class="flex flex-1 flex-col gap-1.5">
+          <Skeleton class="h-3.5 w-24" />
+          <Skeleton class="h-2.5 w-16" />
+        </div>
+      </div>
+
+      <!-- Nav group 1 -->
+      <div class="flex flex-col gap-2">
+        <Skeleton class="mb-1 h-2.5 w-14" />
+        <Skeleton v-for="i in 4" :key="`nav-${i}`" class="h-8 w-full rounded-lg" />
+      </div>
+
+      <!-- Nav group 2 -->
+      <div class="flex flex-col gap-2">
+        <Skeleton class="mb-1 h-2.5 w-16" />
+        <Skeleton v-for="i in 3" :key="`proj-${i}`" class="h-8 w-full rounded-lg" />
+      </div>
+    </aside>
+
+    <!-- Main column -->
+    <div class="flex min-w-0 flex-1 flex-col">
+      <!-- Header skeleton -->
+      <header class="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border px-4">
+        <div class="flex items-center gap-2.5">
+          <Skeleton class="size-7 rounded-md" />
+          <Skeleton class="hidden h-3.5 w-28 sm:block" />
+          <Skeleton class="h-3.5 w-20" />
+        </div>
+        <div class="flex items-center gap-2">
+          <Skeleton class="hidden h-8 w-40 rounded-lg sm:block" />
+          <Skeleton class="size-8 rounded-lg" />
+          <Skeleton class="size-8 rounded-lg" />
+          <div class="flex items-center gap-2 pl-1">
+            <Skeleton class="size-7 rounded-full" />
+            <div class="hidden flex-col gap-1 sm:flex">
+              <Skeleton class="h-3 w-16" />
+              <Skeleton class="h-2.5 w-24" />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content skeleton -->
+      <main class="flex flex-1 flex-col gap-4 p-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div
+            v-for="i in 3"
+            :key="`kpi-${i}`"
+            class="flex flex-col gap-3 rounded-xl border border-border bg-card p-5"
+          >
+            <Skeleton class="h-3 w-24" />
+            <Skeleton class="h-7 w-28" />
+            <Skeleton class="h-3 w-36" />
+          </div>
+        </div>
+
+        <div class="flex flex-1 flex-col gap-4 rounded-xl border border-border bg-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-col gap-1.5">
+              <Skeleton class="h-4 w-40" />
+              <Skeleton class="h-3 w-56" />
+            </div>
+            <Skeleton class="h-8 w-28 rounded-lg" />
+          </div>
+          <div class="flex flex-col gap-3 pt-2">
+            <Skeleton v-for="i in 6" :key="`row-${i}`" class="h-10 w-full rounded-lg" />
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</template>
+```
+
+### registry/default/blocks/loading-05/index.ts (`registry:component`)
+
+```ts
+export { default as LoadingSkeleton } from './LoadingSkeleton.vue'
 ```

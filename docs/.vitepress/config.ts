@@ -101,6 +101,7 @@ export default defineConfig({
           { text: 'Login 01', link: '/components/login-01' },
           { text: 'Password', link: '/components/password' },
           { text: 'Password Form', link: '/components/password-form' },
+          { text: 'Screen Loading', link: '/components/screen-loading' },
         ],
       },
     ],

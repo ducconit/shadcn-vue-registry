@@ -1,0 +1,28 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "loading-03",
+  "title": "Loading 03 — Minimal Backdrop Overlay",
+  "description": "Translucent glass-blur overlay loader with staggered bouncing dots or spinner variant for blocking transitions.",
+  "dependencies": [
+    "@hugeicons/vue",
+    "@hugeicons/core-free-icons"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/default/blocks/loading-03/LoadingMinimal.vue",
+      "content": "<script setup lang=\"ts\">\nimport type { HTMLAttributes } from 'vue'\nimport { Loading02Icon } from '@hugeicons/core-free-icons'\nimport { HugeiconsIcon } from '@hugeicons/vue'\nimport { cn } from '@/lib/utils'\n\nconst props = withDefaults(defineProps<{\n  label?: string\n  description?: string\n  variant?: 'dots' | 'spinner'\n  blur?: boolean\n  fullscreen?: boolean\n  class?: HTMLAttributes['class']\n}>(), {\n  label: 'Loading...',\n  variant: 'dots',\n  blur: true,\n  fullscreen: true,\n})\n</script>\n\n<template>\n  <div\n    data-slot=\"loading-minimal\"\n    role=\"status\"\n    aria-live=\"polite\"\n    aria-busy=\"true\"\n    :class=\"cn(\n      'flex flex-col items-center justify-center gap-3 px-6 text-foreground',\n      props.blur ? 'bg-background/80 backdrop-blur-sm' : 'bg-background/95',\n      props.fullscreen ? 'fixed inset-0 z-50 min-h-svh w-full' : 'min-h-[540px] w-full',\n      props.class,\n    )\"\n  >\n    <div v-if=\"props.variant === 'spinner'\" class=\"flex items-center justify-center\">\n      <HugeiconsIcon\n        :icon=\"Loading02Icon\"\n        :stroke-width=\"2\"\n        class=\"size-7 animate-spin text-foreground motion-reduce:animate-none\"\n      />\n    </div>\n    <div v-else class=\"flex items-center gap-1.5\" aria-hidden=\"true\">\n      <span class=\"size-2 rounded-full bg-foreground animate-bounce motion-reduce:animate-none\" style=\"animation-delay: 0ms;\" />\n      <span class=\"size-2 rounded-full bg-foreground animate-bounce motion-reduce:animate-none\" style=\"animation-delay: 140ms;\" />\n      <span class=\"size-2 rounded-full bg-foreground animate-bounce motion-reduce:animate-none\" style=\"animation-delay: 280ms;\" />\n    </div>\n\n    <div class=\"flex flex-col items-center gap-1 text-center\">\n      <p class=\"m-0 text-sm font-medium text-foreground\">\n        {{ props.label }}\n      </p>\n      <p v-if=\"props.description\" class=\"m-0 text-xs text-muted-foreground\">\n        {{ props.description }}\n      </p>\n    </div>\n  </div>\n</template>\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/default/blocks/loading-03/index.ts",
+      "content": "export { default as LoadingMinimal } from './LoadingMinimal.vue'\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "loading",
+    "feedback"
+  ],
+  "type": "registry:block"
+}
